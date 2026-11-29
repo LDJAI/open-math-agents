@@ -1,0 +1,9 @@
+Interval 1 verified for every r >= 5.
+Interval 2 verified for every r >= 5.
+Interval 3 verified for every r >= 5.
+Interval 4 verified for every r >= 5.
+Interval 5 verified for every r >= 5.
+Interval 6 verified for every r >= 5.
+Interval 7 verified for every r >= 5.
+Interval 8 verified for every r >= 5.
+160 positive Bernstein coefficients and 32 nonzero conic obstructions verified.

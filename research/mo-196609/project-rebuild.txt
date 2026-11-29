@@ -1,0 +1,101 @@
+Checking SixSquare
+Checking A2Bounds
+Checking A2Core
+Checking A2Band1
+A2Band1.lean:107:22: warning: Unused tactic linter: `rwa [mul_comm]` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+A2Band1.lean:107:22: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Checking A2Band2
+Checking A2Band3
+A2Band3.lean:107:22: warning: Unused tactic linter: `rwa [mul_comm]` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+A2Band3.lean:107:22: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Checking A2Band4
+A2Band4.lean:107:22: warning: Unused tactic linter: `rwa [mul_comm]` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+A2Band4.lean:107:22: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Checking A2Band5
+A2Band5.lean:107:22: warning: Unused tactic linter: `rwa [mul_comm]` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+A2Band5.lean:107:22: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Checking A2Band6
+Checking A2Band7
+A2Band7.lean:115:22: warning: Unused tactic linter: `rwa [mul_comm]` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+A2Band7.lean:115:22: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Checking A2Band8
+A2Band8.lean:107:22: warning: Unused tactic linter: `rwa [mul_comm]` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+A2Band8.lean:107:22: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Checking A2Fixed
+Checking A2Gap
+Checking A2Result
+Checking A2Rickert
+A2Rickert.lean:36:63: warning: Variable name `hu` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hu
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Checking A2Families
+Checking GeneralWindow
+Checking GeneralResult
+Checking FixedFirst
+'SixSquare.regular_or_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixSquare.conclusion_below_cubic_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixSquare.target_iff_cubic_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixSquare.conclusion_for_first_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixSquare.conclusion_for_second_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixSquare.conclusion_for_five_first_entries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixSquare.conclusion_for_prime_power_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixSquare.pell_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixSquare.A2.a2_root_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixSquare.A2.two_below_nineteenth_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixSquare.A2.near_unit_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixSquare.A2.sqrt23_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem SixSquare.A2.up_to_twelve : SixSquare.A2.FujitaEstimate →
+  SixSquare.A2.RickertEstimate →
+    ∀ {a b c : ℤ}, 2 ≤ a → a ≤ 12 → a < b → b < c → SixSquare.Six a b c → SixSquare.Three a b c :=
+fun F R {a b c} ha ha' hab hbc H =>
+  SixSquare.A2.up_to_twelve_of_ceilings (SixSquare.A2.near_unit_ceiling F) (SixSquare.A2.sqrt23_ceiling R) ha ha' hab
+    hbc H
+'SixSquare.A2.up_to_twelve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixSquare.Window.root_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixSquare.Window.finite_box_of_fourth_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixSquare.Window.fourth_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem SixSquare.Window.fixed_first_finite : SixSquare.A2.FujitaEstimate →
+  SixSquare.A2.RickertEstimate →
+    SixSquare.Window.SchmidtPairEstimate →
+      ∀ {a : ℤ},
+        2 ≤ a → ∃ M, ∀ (b c : ℤ), a < b → b < c → SixSquare.Six a b c → ¬SixSquare.Three a b c → b ≤ M ∧ c ≤ M :=
+fun F R S {a} ha =>
+  if h : a = 2 then
+    Exists.intro 0 fun x x_1 hab hbc H n =>
+      False.elim
+        (n
+          (SixSquare.A2.up_to_twelve F R ha
+            (Decidable.byContradiction fun a_1 => SixSquare.Window.fixed_first_finite._proof_1_1 h x x_1 a_1) hab hbc
+            H))
+  else
+    SixSquare.Window.finite_box_of_fourth_bound ha
+      (SixSquare.Window.fourth_bound
+        (Decidable.byContradiction fun a_1 => SixSquare.Window.fixed_first_finite._proof_1_2 ha h a_1) S)
+'SixSquare.Window.fixed_first_finite' depends on axioms: [propext, Classical.choice, Quot.sound]

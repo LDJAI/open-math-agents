@@ -1,0 +1,12 @@
+Enumeration bounds, inclusive
+a >= 2, a < b, b <= 250000, b < c, c <= 10^100 (one googol)
+
+Pairs (a,b) satisfying the product condition: 118874
+Regular triples satisfying all six hypotheses: 118874
+Irregular triples satisfying all three product conditions: 1071477
+Irregular triples with at least one additional square: 0
+Irregular triples with at least two additional squares: 0
+Irregular triples with all six squares: 0
+
+Independent direct cross-check passed for all neighbors through 400 and all extensions with b <= 80 and c <= 200000.
+Software: Python, SymPy 1.14.0. Arithmetic: arbitrary-precision integers.

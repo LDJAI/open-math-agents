@@ -1,0 +1,12 @@
+name = "six_square_research"
+version = "0.1.0"
+defaultTargets = ["SixSquare"]
+
+[[lean_lib]]
+name = "SixSquare"
+roots = ["SixSquare", "A2Bounds", "A2Core", "A2Band1", "A2Band2", "A2Band3", "A2Band4", "A2Band5", "A2Band6", "A2Band7", "A2Band8", "A2Fixed", "A2Gap", "A2Result", "A2Rickert", "A2Families", "GeneralWindow", "GeneralResult", "FixedFirst"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "0df444a360eaa60ab8c11dca51a86af692955474"

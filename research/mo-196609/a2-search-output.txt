@@ -1,0 +1,1 @@
+5022 seeds, 4999 regular and 519919 irregular extensions, zero counterexamples.
