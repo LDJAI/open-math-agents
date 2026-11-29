@@ -30,6 +30,16 @@ Applying each local count equation with the other prime power in the fixed cofac
 
 The final exclusion is (6,2). The one-prime bound forces q²≤2r. With the last-prime density inequality and p+3≤2q, this gives p+3=2q. Put J=2q²−7q+20 and G(r)=(q+3)r²−(2q−1)q²r+(2q−1)q². The exact local formulas imply −16≤G(r)<0. But J and r are odd, so r≥J or r≤J−2. On the relevant range q²≤2r the quadratic comparison gives G(r)≥G(J)>0 in the first case and G(r)≤G(J−2)<−16 in the second. This rules out the last extraneous pair.
 
+## The inert primes in a surviving triple must be far apart
+
+For each of the five remaining exponent pairs, a solution with q>1344 also requires (r−q)²>2q. Write r=q+2d. Since the two odd primes have the same residue modulo 6, d≥3. If the spacing condition fails, write d=u+3 and q=2d²+t with u,t nonnegative integers.
+
+For e=2,3,5 let L_e(s) be the local cube-count polynomial. The respective polynomials are s²−s+1, s³−s²+1 and s⁵−s⁴+s²−s+1. Regard the equation as an affine function of the proposed split prime z,
+
+    F(z)=(z+2)L_a(q)L_b(r)−z q^a r^b−2.
+
+For (2,2) put k=q+d−1. For the other four pairs put k=q+d−2. Substitution gives strictly positive F(k) and −F(k+1) in all five cases. Each reduces to a polynomial in u,t with nonnegative coefficients and positive constant term. An affine function with these signs has its unique zero strictly between two consecutive integers. It therefore cannot vanish at the split prime p.
+
 ## Exact search with unbounded exponents
 
 For each inert q≤100000, the split prime must satisfy q−2<p≤2q−3. For the lower bound use C(q^a)≥q^(a−1)(q−1)+1 and the analogous estimate at r. If q≥p+2 then (p+2)(q−1)(r−1)≥pqr, and the added local terms make the count strictly too large.

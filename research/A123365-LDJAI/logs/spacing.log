@@ -1,0 +1,1 @@
+'CubicResidueProgress.mixed_triple_spacing' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,1 @@
+'CubicResidueProgress.SmallCheck.small_inert_prime_excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
