@@ -1,0 +1,19 @@
+FivePairs.lean:7:42: warning: Variable name `psize` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _psize
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+FivePairs.lean:46:46: warning: Unused tactic linter: `positivity` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+FivePairs.lean:61:69: warning: Unused tactic linter: `positivity` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+FivePairs.lean:46:46: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+FivePairs.lean:61:69: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+'CubicResidueProgress.mixed_triple_five_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]

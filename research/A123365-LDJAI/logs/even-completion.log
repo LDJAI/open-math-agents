@@ -1,0 +1,2 @@
+prime_bound 83 exponents [2, 3, 5, 6] two_exponents [4, 7, 10, 13, 16, 19] eligible cofactor configurations 18698358 solutions 0 seconds 24.33
+prime_bound 113 exponents [2, 3] two_exponents [4, 7, 10, 13, 16, 19] eligible cofactor configurations 10368923 solutions 0 seconds 10.72

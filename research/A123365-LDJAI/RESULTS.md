@@ -34,9 +34,9 @@ The final exclusion is (6,2). The one-prime bound forces q²≤2r. With the last
 
 For each inert q≤100000, the split prime must satisfy q−2<p≤2q−3. For the lower bound use C(q^a)≥q^(a−1)(q−1)+1 and the analogous estimate at r. If q≥p+2 then (p+2)(q−1)(r−1)≥pqr, and the added local terms make the count strictly too large.
 
-For a fixed pair p,q, let A=P C(q^a) and B=pX. From A C(r^b)=B r^b+2, the final-prime theorem gives r<A/(A−B)<r+2 at b=2 and r<A/(A−B)<r+1 at b≥3. In the search the exponent being tested first is a, and the second exponent b is initially unknown. One must therefore consider both adjacent candidates for r unless the second is excluded by parity or a separate bound. The final search tests both adjacent candidates.
+For a fixed pair p,q, let A=P C(q^a) and B=pX. From A C(r^b)=B r^b+2, the final-prime theorem gives r<A/(A−B)<r+2 at b=2 and r<A/(A−B)<r+1 at b≥3. In the search the exponent being tested first is a, and the second exponent b is initially unknown. One must therefore consider both adjacent candidates for r unless the second is excluded by parity or a separate bound. See the audit of this point in VERIFICATION.md.
 
-If K=Pq²−pD, which is positive, the limit of A/(A−B) from below is Pq²/K. Its distance from the limit is P c pD / (K(KX+Pc)). Once KX>P pD(q²+q), the floor is ceil(Pq²/K)−1 for every later exponent. For each admissible prime r, the bilinear factorization bounds the possible X for the entire remaining tail. The code checks the original equation on every reported solution. The odd primes r and the exponents a,b have no imposed search cutoff.
+If K=Pq²−pD, which is positive, the limit of A/(A−B) from below is Pq²/K. Its distance from the limit is P c pD / (K(KX+Pc)). Once KX>P pD(q²+q), the floor is ceil(Pq²/K)−1 for every later exponent. For each admissible prime r, the bilinear factorization bounds the possible X for the entire remaining tail. The code checks the original equation on every reported solution. The odd primes r and the exponents a,b have no imposed search cutoff. A second implementation used the separately proved absolute exponent bounds and a direct sum of unit counts at each prime power. It reproduced the result on the same 9,973,225 prime pairs.
 
 ## A finiteness consequence for bounded numbers of prime factors
 
