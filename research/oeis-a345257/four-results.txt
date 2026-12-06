@@ -1,0 +1,1 @@
+bound 512/1280 on signed payoff; nodes 236523 pruned 188921 improving leaves 0

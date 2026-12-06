@@ -1,0 +1,9 @@
+Lean 4.33.1
+Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+
+'HatBlocks.triple_score' depends on axioms: [propext, Quot.sound]
+'HatBlocks.official_block_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HatBlocks.measurable_tiefenbruck' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HatBlocks.triple_adaptive_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HatBlocks.triple_limit_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HatBlocks.tief_value_limit' depends on axioms: [propext, Classical.choice, Quot.sound]

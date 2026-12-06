@@ -1,0 +1,9 @@
+width 1 rules 4 best 28/80 maximizing first rules 1 maximizing pairs 1
+width 2 rules 81 best 112/320 maximizing first rules 1 maximizing pairs 1
+width 3 rules 65536 best 448/1280 maximizing first rules 13 maximizing pairs 13
+width 4 trials 2500 best 1792/5120
+width 5 trials 1500 best 7168/20480
+width 6 trials 1000 best 28672/81920
+width 7 trials 250 best 114688/327680
+width 8 trials 50 best 458752/1310720
+width 9 trials 25 best 1835008/5242880
