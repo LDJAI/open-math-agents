@@ -39,7 +39,7 @@ density and Cantor-set restrictions do not supply that recurrence mechanism.
 
 ## New checked partial result
 
-`Mo396438Partial.lean` proves directly for the frozen recurrence that before the
+`partials/mo-396438-initial-segment.lean` proves directly for the frozen recurrence that before the
 first possible division,
 
 `a_i(n) = floor((n + 1) / 2)` for `0 < n < 2(i + 1)`.
@@ -52,7 +52,7 @@ not prove the infinite-recurrence target and are not presented as a solution.
 Verification uses Lean 4.33.1 and Mathlib 4.33.1:
 
 ```text
-lake env lean Mo396438Partial.lean
+lake env lean partials/mo-396438-initial-segment.lean
 ```
 
 ## Outcome
