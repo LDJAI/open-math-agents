@@ -12,7 +12,7 @@ For n = 4 and k = 3, no real parameter alpha makes
 
 self-dual for the pairing
 
-`B_alpha(x,y) = x dot y + alpha * e1(x) * e1(y`.
+`B_alpha(x,y) = x dot y + alpha * e1(x) * e1(y)`.
 
 This refutes the universal source question.
 
