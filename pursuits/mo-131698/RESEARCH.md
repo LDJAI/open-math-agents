@@ -41,6 +41,12 @@ orbit only when they are equal, except that `(p,q)` and `(q,p)` are interchanged
 `(a,b) ∈ A × B` and its swap `(b,a)` also lies in `A × B`, then `a,b ∈ A ∩ B = {p,q}`.
 The pairs `(p,p)` and `(q,q)` are fixed, leaving exactly the one nontrivial identification.
 
+This set-theoretic reduction is also topological. The inclusion `A × B → Y` followed by the orbit
+map is a continuous surjection. Its kernel relation is exactly the relation just described.
+Moreover, `Y` is compact Hausdorff and a finite group acts on it, so its orbit relation is closed
+and `Y/S₂` is Hausdorff. The induced continuous bijection from the compact quotient of `A × B`
+to `Y/S₂` is therefore a homeomorphism.
+
 After choosing homeomorphisms `A ≅ [0,1]` and `B ≅ [0,1]` with common endpoints aligned,
 therefore
 
