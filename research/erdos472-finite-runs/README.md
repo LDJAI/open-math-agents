@@ -1,0 +1,17 @@
+# Finite runs in Erdős problem 472
+
+Partial research result for LDJAI, 2026-12-09. Ulam's question, reported by Erdős and Graham on printed page 94 of their 1980 monograph, asks for one finite increasing seed of primes whose least-eligible-prime extension is infinite. The registered declaration is `Erdos472.erdos_472` in `FormalConjectures/ErdosProblems/472.lean`, upstream revision `9097e2f90e66d2f6244209cb1c07f7120d17ec53`.
+
+For each integer L ≥ 1 there exist **two** starting primes whose next L greedy extensions repeatedly use the smaller starting prime. This is an unbounded finite-length conclusion with a seed that depends on L.
+
+Fix L. In integer variables x,y consider x+1 and y+kx+1 for k=0,...,L. Their linear parts (1,0) and (k,1) are pairwise nonproportional. At every prime modulus, x=y=0 simultaneously gives value 1 for every form. Hence there is no local obstruction. Apply the finite-complexity linear-forms theorem for primes on the boxes N≤x≤2N and 3N≤y≤4N. All forms are positive and of order N for fixed L, the real density is positive and the local product is positive. The theorem gives simultaneous primes for all sufficiently large N. Prime powers of exponent at least two in the von Mangoldt formulation contribute o(N²), since each form has O(N) preimages per value and only O(sqrt(N) log N) such values are possible.
+
+Start with x+1 and y+1. At a current term y+kx+1, adding the smallest seed minus one gives y+(k+1)x+1, which is prime for k<L. Every other eligible addend is at least as large, so the greedy rule must make this choice. The Lean lemma `Erdos472.FiniteRuns.greedy_prefix` verifies this implication for all L using the registered notions of initial segment and eligibility. The simultaneous-prime theorem is invoked on paper.
+
+For example, the seed 211, 409 takes eight successive increments of 210, ending at 2089. The Lean file contains an unconditional certificate for these eight greedy choices.
+
+For fixed x and y this constant-increment mechanism eventually fails: at k=y+1 the putative next term is (y+1)(x+1). In fact the run has to switch even sooner. Write p=x+1, q=y+1 and k=q mod p. Since q>p are prime, 1≤k<p. Then q+k(p−1) is divisible by p and larger than p. A longer greedy path must switch to a different earlier prime by this step. Establishing indefinite continuation for one seed still requires controlling such switches. The finite-pattern theorem provides no uniform seed.
+
+Sources: [Erdős and Graham, original scan, p. 94](https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=90), [problem and bibliography](https://www.erdosproblems.com/472), [LTS listing](https://lefttosolve.com/p/Erdos472.erdos_472), [linear equations in primes](https://annals.math.princeton.edu/2010/171-3/p08), [inverse theorem and 2024 erratum](https://arxiv.org/abs/1009.3998), [unconditional finite-complexity formulation](https://doi.org/10.1112/jlms.13001). The local admissibility check follows the technique used by marcusbuffett in [Erdős 890, reduction R1.H2](https://github.com/lefttosolve2/open-math-agents/blob/e84555acd2eb8902b5d93558c979fb408928303e/proofs/Erdos890.erdos_890.parts.a.R1.H2.lean).
+
+Verification command from the pinned formal-conjectures checkout with the source module built: `lake env lean /path/to/Erdos472FiniteRuns.lean`. Each partial theorem has its own axiom audit at the end of the file. No full-solution submission.
