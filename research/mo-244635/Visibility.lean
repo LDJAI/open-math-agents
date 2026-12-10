@@ -1,3 +1,4 @@
+import Mathlib.Analysis.Convex.Hull
 import Mathlib.Topology.MetricSpace.Pseudo.Pi
 import Mathlib.Topology.Instances.Real.Lemmas
 import Mathlib.RingTheory.Coprime.Lemmas
@@ -223,5 +224,51 @@ theorem large_dilates (P : Set (ℝ × ℝ)) (C : ℕ)
   · simpa [hD] using hvis
 
 #print axioms large_dilates
+
+
+/-- Bound the number of cases left for each prescribed finite set of edge
+directions. Work in a unimodular basis with a longest edge horizontal. If the
+other vertical components of unit edge directions have magnitude at most S,
+their upward increments are at most S*L. This bound suffices for the hull. -/
+theorem visible_bounded_directions (N S L : ℕ) (v : ℕ → ℝ × ℝ)
+    (start : (v 0).2 = 0)
+    (increments : ∀ i < N, (v (i+1)).2 - (v i).2 ≤ (S:ℝ)*L)
+    (P : Set (ℝ × ℝ)) (shape : P = convexHull ℝ (Set.range (fun i : Fin (N+1) => v i)))
+    (edge : ∀ j : ℤ, 0 ≤ j → j ≤ L → ((j:ℝ),0) ∈ frontier P)
+    (long : (6*(N*S)+4).factorial ≤ L)
+    (M : ℤ × ℤ) (inside : ((M.1:ℝ),(M.2:ℝ)) ∈ interior P) (above : 0 < M.2) :
+    ∃ B : ℤ × ℤ, ((B.1:ℝ),(B.2:ℝ)) ∈ frontier P ∧
+      Int.gcd (B.1-M.1) (B.2-M.2) = 1 := by
+  have pathBound : ∀ i ≤ N, (v i).2 ≤ (i:ℝ)*((S:ℝ)*L) := by
+    intro i
+    induction i with
+    | zero => simp [start]
+    | succ i ih =>
+      intro hi
+      have hi' : i < N := by omega
+      have h := ih hi'.le
+      have h' := increments i hi'
+      push_cast
+      linarith
+  let top : ℝ := (N:ℝ)*((S:ℝ)*L)
+  have vertices : Set.range (fun i : Fin (N+1) => v i) ⊆ {z : ℝ × ℝ | z.2 ≤ top} := by
+    rintro _ ⟨i,rfl⟩
+    apply (pathBound i (by omega)).trans
+    exact mul_le_mul_of_nonneg_right (by exact_mod_cast (show (i:ℕ) ≤ N by omega)) (by positivity)
+  have half : Convex ℝ {z : ℝ × ℝ | z.2 ≤ top} :=
+    convex_halfSpace_le (LinearMap.snd ℝ ℝ ℝ).isLinear top
+  have hm := interior_subset inside
+  rw [shape] at hm
+  have upper : (M.2:ℝ) ≤ top := convexHull_min vertices half hm
+  change (M.2:ℝ) ≤ (N:ℝ)*((S:ℝ)*L) at upper
+  have bound : M.2 ≤ (N:ℤ)*((S:ℤ)*L) := by exact_mod_cast upper
+  have hmnat := Int.toNat_of_nonneg above.le
+  have natbound : M.2.toNat ≤ (N*S)*L := by
+    exact_mod_cast (show (M.2.toNat:ℤ) ≤ ((N:ℤ)*S)*L by rw [hmnat, mul_assoc]; exact bound)
+  obtain ⟨j,h0,hL,hg⟩ := visible_from_observer 1 0 0 1 M.1 (N*S) L M.2.toNat
+    (by decide) long (by omega) natbound
+  exact ⟨(j,0), by simpa using edge j h0 hL, by simpa [hmnat] using hg⟩
+
+#print axioms visible_bounded_directions
 
 end LDJAI.Visibility
