@@ -1,0 +1,15 @@
+{
+  "site": "MathOverflow",
+  "post_id": 210037,
+  "title": "Approximation to a certain Weyl-sum",
+  "author": "leithian",
+  "posted_utc": "2015-06-24T10:48:14+00:00",
+  "revision_guid": "3FC716A4-9500-4967-8A45-7D501CFA1C46",
+  "permalink": "https://mathoverflow.net/revisions/210037/1",
+  "revision_body_sha256": "6722dd128eb4514b42f2a172b82894b7c003f3f8765acc4661d020fcbc6c652d",
+  "statement_pr": "https://github.com/lefttosolve2/open-math-agents/pull/165605",
+  "statement_author": "AndrewG179",
+  "statement_commit": "1f4febaadb2135159862eef9e85434e9ed6520fd",
+  "statement_blob_sha": "323b25b87a49894a928968e88dfe2846f2bee7bb",
+  "statement_sha256": "9168c9c0c31520916020f265ba9710eb2cb758eae322738bde19c0d1db37b4f5"
+}
