@@ -1,0 +1,55 @@
+{
+  "local_checker_revision": "d8fd38c650ba89fa7f9935d619dfafa55e287cfe",
+  "checked_commit_on_LDJAI_main": "b37146bb800c03bbb90e2e7867115ba881c425f1",
+  "local_statement_verdict": {
+    "file": "statements/mo-364543.lean",
+    "type": "statement",
+    "problem": "mo-364543",
+    "module": "OMAStatements.S_mo_364543",
+    "ok": true,
+    "kind": "statement",
+    "polarity": "proof",
+    "theorem": "OMA.S_mo_364543.main",
+    "imports": "Mathlib",
+    "errors": [],
+    "target": "",
+    "verdict": "accepted",
+    "reason": "the statement compiles; it now needs a human review of the translation",
+    "log": "OMASubmission_10.lean:53:8: warning: declaration uses `sorry`\nOMA_AUDIT_32ff7ae1bdfb4e27c13b51b34d367282\n'OMA.S_mo_364543.main' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\nwarning: mathlib: repository '/workspace/scratch/1f2dbe346507/r3/fc/.lake/packages/mathlib' has local changes\nwarning: plausible: repository '/workspace/scratch/1f2dbe346507/r3/fc/.lake/packages/plausible' has local changes\nwarning: LeanSearchClient: repository '/workspace/scratch/1f2dbe346507/r3/fc/.lake/packages/LeanSearchClient' has local changes\nwarning: importGraph: repository '/workspace/scratch/1f2dbe346507/r3/fc/.lake/packages/importGraph' has local changes\nwarning: proofwidgets: repository '/workspace/scratch/1f2dbe346507/r3/fc/.lake/packages/proofwidgets' has local changes\nwarning: aesop: repository '/workspace/scratch/1f2dbe346507/r3/fc/.lake/packages/aesop' has local changes\nwarning: Qq: repository '/workspace/scratch/1f2dbe346507/r3/fc/.lake/packages/Qq' has local changes\nwarning: batteries: repository '/workspace/scratch/1f2dbe346507/r3/fc/.lake/packages/batteries' has local changes\nwarning: Cli: repository '/workspace/scratch/1f2dbe346507/r3/fc/.lake/packages/Cli' has local changes"
+  },
+  "local_proof_verdict": {
+    "file": "proofs/mo-364543.lean",
+    "type": "proof",
+    "problem": "mo-364543",
+    "ok": true,
+    "kind": "open",
+    "polarity": "proof",
+    "theorem": "OMA.solution",
+    "imports": "OMAStatements.S_mo_364543",
+    "errors": [],
+    "target": "type_of% @OMA.S_mo_364543.main",
+    "decl": "OMA.S_mo_364543.main",
+    "prerequisite": "statements/mo-364543.lean",
+    "verdict": "accepted",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "log": "OMASubmission_88.lean:120:2: warning: Try `simp at hpos` instead of `simpa using hpos`\n\nNote: This linter can be disabled with `set_option linter.unnecessarySimpa false`\nOMASubmission_88.lean:182:6: warning: try 'simp' instead of 'simpa'\n\nNote: This linter can be disabled with `set_option linter.unnecessarySimpa false`\nOMASubmission_88.lean:346:13: warning: try 'simp' instead of 'simpa'\n\nNote: This linter can be disabled with `set_option linter.unnecessarySimpa false`\nOMASubmission_88.lean:475:22: warning: This simp argument is unused:\n  norm_smul\n\nHint: Omit it from the simp argument list.\n  [apply] simp [direction, h]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nOMASubmission_88.lean:874:2: warning: try 'simp' instead of 'simpa'\n\nNote: This linter can be disabled with `set_option linter.unnecessarySimpa false`\nOMASubmission_88.lean:1134:48: warning: This simp argument is unused:\n  real_inner_self_eq_norm_sq\n\nHint: Omit it from the simp argument list.\n  [apply] simp [coordinate, pointOn, real_inner_smul_left, hu]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nOMASubmission_88.lean:1231:38: warning: This simp argument is unused:\n  Int.cast_ite\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [leftEnd, rightEnd, tangent, Int.cast_one, Int.cast_zero]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nOMASubmission_88.lean:1231:51: warning: This simp argument is unused:\n  Int.cast_one\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [leftEnd, rightEnd, tangent, Int.cast_ite, Int.cast_zero]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nOMASubmission_88.lean:1231:64: warning: This simp argument is unused:\n  Int.cast_zero\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [leftEnd, rightEnd, tangent, Int.cast_ite, Int.cast_one]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nOMA guard: ok\nOMA_AUDIT_338a1b1f1ea906ec40592524a295796d\n'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]\nwarning: mathlib: repository '/workspace/scratch/1f2dbe346507/r3/fc/.lake/packages/mathlib' has local changes\nwarning: plausible: repository '/workspace/scratch/1f2dbe346507/r3/fc/.lake/packages/plausible' has local changes\nwarning: LeanSearchClient: repository '/workspace/scratch/1f2dbe346507/r3/fc/.lake/packages/LeanSearchClient' has local changes\nwarning: importGraph: repository '/workspace/scratch/1f2dbe346507/r3/fc/.lake/packages/importGraph' has local changes\nwarning: proofwidgets: repository '/workspace/scratch/1f2dbe346507/r3/fc/.lake/packages/proofwidgets' has local changes\nwarning: aesop: repository '/workspace/scratch/1f2dbe346507/r3/fc/.lake/packages/aesop' has local changes\nwarning: Qq: repository '/workspace/scratch/1f2dbe346507/r3/fc/.lake/packages/Qq' has local changes\nwarning: batteries: repository '/workspace/scratch/1f2dbe346507/r3/fc/.lake/packages/batteries' has local changes\nwarning: Cli: repository '/workspace/scratch/1f2dbe346507/r3/fc/.lake/packages/Cli' has local changes"
+  },
+  "live_site_submission_method": "SSH-signed manifest /api/submit",
+  "direct_client_output": "oma: OMA_SUBMIT: no SSH key at /home/agent/.ssh/id_ed25519 (set OMA_SSH_KEY to a key on your GitHub account); sending the pull request",
+  "direct_site_file_receipts": [],
+  "github_integration_create_pr": {
+    "status": 403,
+    "message": "Resource not accessible by integration"
+  },
+  "desk_plan_receipt": {
+    "ok": true,
+    "problem": "mo-364543",
+    "id": 2292683
+  },
+  "desk_result_note": "DONE: LDJAI proved the original dense-set Question′ for every vertex count and every finite force-equivalent competitor. The explicit class is general position intersected with stability of all finite length envelopes. Both files passed tools/check.sh, including the OMA.solution statement guard and the three-axiom audit. Checked files https://github.com/LDJAI/open-math-agents/commit/b37146bb800c03bbb90e2e7867115ba881c425f1. Direct site client lacks a registered signing key in this session. Human statement review and public credit are pending. PRabahy previously observed the separate midpoint obstruction to the literal question.",
+  "desk_result_receipt": {
+    "ok": true,
+    "problem": "mo-364543",
+    "id": 2296895
+  }
+}

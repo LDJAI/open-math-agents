@@ -21,3 +21,9 @@ OMA.solution (n : ℕ) :
 'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RopeResearch.goodRopes_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RopeResearch.goodRopes_dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+LTS tools/check.sh, official repository revision d8fd38c650ba89fa7f9935d619dfafa55e287cfe
+statements/mo-364543.lean: accepted (statement compiles, human review required)
+proofs/mo-364543.lean: accepted (kernel accepted; axioms within propext, Classical.choice, Quot.sound)
+Statement git blob 9aeee43ef53526afd14b7f3b1944b197751d6458
+Proof git blob e5b6918d6d177322770dffc6db04ff5ed6b62f9c
