@@ -51,5 +51,22 @@
     "ok": true,
     "problem": "mo-364543",
     "id": 2296895
+  },
+  "upstream_pull_request": {
+    "number": 248338,
+    "url": "https://github.com/lefttosolve2/open-math-agents/pull/248338",
+    "state": "open",
+    "merged": false,
+    "author": "LDJAI",
+    "head_sha": "0e95dc3ee0c5c1e2cea3a0d6e1205720ef057a55",
+    "changed_files": 2
+  },
+  "desk_submission_note_receipt": {
+    "ok": true,
+    "problem": "mo-364543",
+    "id": 2297081
+  },
+  "desk_release_submitted": {
+    "ok": true
   }
 }
