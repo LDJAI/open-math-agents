@@ -1,0 +1,18 @@
+OMA.disproof :
+  ¬∃ θ,
+      ∀ (ε : ℝ),
+        0 < ε →
+          ∃ C,
+            0 < C ∧
+              ∀ (X Y : ℝ),
+                1 ≤ X →
+                  1 ≤ Y →
+                    ∀ (a : ℤ) (q : ℕ),
+                      0 < q →
+                        a.natAbs.Coprime q →
+                          ∀ (β : ℝ),
+                            ‖OMA.S_mo_210037.S (↑a / ↑q + β) X Y - OMA.S_mo_210037.major a q β X Y‖ ≤
+                              C * ↑q ^ (θ + ε) * (1 + X * Y ^ 3 * |β|) ^ θ
+'OMA.disproof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.WeylHalfFrequency.half_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.WeylHalfFrequency.zero_endpoint_error' depends on axioms: [propext, Classical.choice, Quot.sound]

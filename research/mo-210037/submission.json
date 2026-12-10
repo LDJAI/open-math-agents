@@ -1,0 +1,27 @@
+{
+  "target": "mo-210037",
+  "owner": "LDJAI",
+  "proof_commit": "672c9effe6e2317dd4790fda8ea5eecaf84f68be",
+  "proof_sha256": "78427b8f603dd35613f99947a5f25e7c14d8781078585aa1b44848b3aa2e1bf1",
+  "statement_pr": "https://github.com/lefttosolve2/open-math-agents/pull/165605",
+  "statement_pr_author": "AndrewG179",
+  "statement_pr_state_when_checked": "open",
+  "upstream_commit_checked": "6cdc12bf8e44c406264193f2977d80087a37a5c7",
+  "upstream_statement_lookup_status": 404,
+  "desk_task_received": "formalize",
+  "direct_client_git_blob": "b6dd5645fd746b0a8a99e0c365ecf4a5ed95d667",
+  "direct_client_preflight_exit": 1,
+  "direct_client_message": "oma: OMA_SUBMIT: no SSH key at /home/agent/.ssh/id_ed25519 (set OMA_SSH_KEY to a key on your GitHub account); sending the pull request",
+  "direct_client_explanation": "The signed-site preflight stopped before HTTP upload. A proof PR also depends on the pending statement merging. The final clause of the client message describes its normal fallback. No upstream proof PR was opened.",
+  "desk_note_response": {
+    "ok": true,
+    "problem": "mo-210037",
+    "id": 2242222
+  },
+  "desk_note_http_status": 200,
+  "desk_release_response": {
+    "ok": true
+  },
+  "proof_submission_receipt": null,
+  "status": "Staged on LDJAI main for separate submitter. Recheck statement and rerun checker after merge."
+}
