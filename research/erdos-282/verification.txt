@@ -1,0 +1,10 @@
+Lean 4.33.1
+Formal Conjectures 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+
+'LDJAI.OddGreedy.quantitative_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LDJAI.OddGreedy.dense_terminating' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LDJAI.OddGreedy.unbounded_stopping_in_every_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LDJAI.OddGreedy.unbounded_numerator_jumps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LDJAI.OddGreedy.source_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LDJAI.OddGreedy.availability_preserved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LDJAI.OddGreedy.bounded_jumps_force_drops' depends on axioms: [propext, Classical.choice, Quot.sound]
