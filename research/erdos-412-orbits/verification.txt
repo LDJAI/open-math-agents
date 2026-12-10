@@ -1,0 +1,12 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+be50d0aa732e8669535fed9c315b2fb087e8f4216703406eeb890ba443cbf25f  fc/FormalConjectures/ErdosProblems/412.lean
+cbf40bde3c91fad55a14f048ae524a24c57651bc76dff5bd80639e9d489973d7  run2/work/Orbit.lean
+8af6857db82f4da42c4b7cb95cd8a2e8231edcf8a99ee7260571048f03023fac  run2/work/Audit.lean
+LDJAI.E412.basin_periodic_iff: exact upstream proposition on the right
+LDJAI.E412.prime_edges_iff: exact upstream proposition on the right
+'LDJAI.E412.basin_periodic_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LDJAI.E412.prime_edges_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LDJAI.E412.force_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LDJAI.E412.barriers_intersect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LDJAI.E412.prime_edge_first_images' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LDJAI.E412.first_edge_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
