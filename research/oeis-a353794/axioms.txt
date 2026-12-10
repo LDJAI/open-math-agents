@@ -1,0 +1,7 @@
+'OMA.S_oeis_a353794.squarefree_not_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_oeis_a353794.odd_perfect_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_oeis_a353794.conjecture_excludes_odd_perfect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_oeis_a353794.two_power_not_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_oeis_a353794.prime_square_not_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_oeis_a353794.odd_reformulation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_oeis_a353794.ratio_test' depends on axioms: [propext, Classical.choice, Quot.sound]
