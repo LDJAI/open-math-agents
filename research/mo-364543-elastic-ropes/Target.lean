@@ -3,7 +3,7 @@ import StableRopes
 import Touching
 import Averaging
 import Axial
-import Cuts
+import Strands
 
 namespace RopeResearch
 open OMA.S_mo_364543
@@ -26,4 +26,5 @@ theorem literal_answer : ¬ LiteralQuestion := literal_disproof
 #print axioms axis_average_rigidity
 #print axioms recover_parallel_force
 #print axioms count_eq_of_charge_eq
+#print axioms dense_equal_strands
 end RopeResearch

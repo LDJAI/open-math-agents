@@ -4,3 +4,4 @@
 'RopeResearch.axis_average_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RopeResearch.recover_parallel_force' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RopeResearch.count_eq_of_charge_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RopeResearch.dense_equal_strands' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -14,7 +14,7 @@ lake env sh -eu -c '
   out=$2
   export LEAN_PATH="$out:$LEAN_PATH"
   cd "$src"
-  for module in Rope Literal Variational Directional Cuts Averaging Envelopes Forces Touching Axial StableRopes Target; do
+  for module in Rope Literal Variational Directional Cuts Averaging Envelopes Forces Touching Axial StableRopes Distortions ObservedLengths Transport LineCharges Strands Target; do
     lean -o "$out/$module.olean" "$module.lean"
   done
 ' _ "$src" "$out"

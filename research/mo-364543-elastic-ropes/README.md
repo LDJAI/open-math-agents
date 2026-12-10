@@ -1,6 +1,6 @@
 # Force-equivalent polygonal ropes
 
-**Research status, 2026-12-10.** The selected Left to Solve problem is MO-364543. Lean verifies a disproof of the literal general-position question and several steps of a proposed proof of the author's dense no-loop question. The dense theorem has not passed an end-to-end check. This research directory is outside the submission queue.
+**Research status, 2026-12-10.** The selected Left to Solve problem is MO-364543. Lean verifies a disproof of the literal general-position question and the recovery of all linewise strand counts in a proposed proof of the author's dense no-loop question. The dense theorem has not passed an end-to-end check. This research directory is outside the submission queue.
 
 [Original question, June 30, 2020](https://mathoverflow.net/q/364543) · [LTS listing](https://lefttosolve.com/p/mo-364543) · [working mathematical argument](Argument.md)
 
@@ -28,8 +28,10 @@ The original was last edited July 1, 2020. At selection LTS displayed “Open, n
 | Touching.lean | Local length domination with equality gives equality of atomic loads by moving one joint at a time. |
 | Directional.lean, Axial.lean | Near-identity axial stretches that preserve equality of loads determine force separately in the direction of each line. The proof differentiates to all orders and isolates the parallel edges by a limit. |
 | Cuts.lean | On a fixed line the signed endpoint charges determine the strand count crossing every cut. |
+| Distortions.lean, ObservedLengths.lean, Transport.lean | For a dense set of original placements, actual equality of the source forces persists under all sufficiently small axial distortions, allowing all directions simultaneously. |
+| LineCharges.lean, Strands.lean | For these original placements, any force-equivalent rope has the same endpoint charge in each line direction and exactly the same number of strands covering each half-open cut on each line. |
 
-The paper proof reconstructs a common subdivided path from these directional data. The remaining Lean interfaces instantiate the local domination with uniformly small Euclidean distortions and convert the equal linewise strand counts into the precise list predicate NoSelfIntersection. Target.lean declares DenseLoopQuestion as a proposition and does not assert a proof of it.
+The paper proof reconstructs a common subdivided path from these directional data. The outstanding formal step uses a dense open set of embedded original paths and converts equality of strand counts into the precise list predicate NoSelfIntersection. Target.lean declares DenseLoopQuestion as a proposition and does not assert a proof of it.
 
 ## Reproducibility
 
