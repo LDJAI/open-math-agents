@@ -35,6 +35,6 @@ The searches overlap. Counts are for positioned and oriented polygons relative t
 
 ## Reproduction and submission
 
-Run `lake env lean Visibility.lean` in an environment using Lean 4.33.1 and mathlib commit `0df444a360eaa60ab8c11dca51a86af692955474`, pinned by formal-conjectures revision `9097e2f90e66d2f6244209cb1c07f7120d17ec53`. The file compiled, including all five axiom audits. Each printed only `propext`, `Classical.choice`, and `Quot.sound`. The checked file's SHA-256 is `7396a198e332fa595486653ed28367588a1a3a040cf555fdd55147d1ff1461fc`. Run `python3 cycle_search.py` for the finite searches.
+Run `lake env lean Visibility.lean` in an environment using Lean 4.33.1 and mathlib commit `0df444a360eaa60ab8c11dca51a86af692955474`, pinned by formal-conjectures revision `9097e2f90e66d2f6244209cb1c07f7120d17ec53`. The file compiled, including all five axiom audits. The resulting Visibility.olean also passed a separate kernel replay with `leanchecker -v Visibility` (exit 0). Each axiom audit printed only `propext`, `Classical.choice`, and `Quot.sound`. The checked file's SHA-256 is `7396a198e332fa595486653ed28367588a1a3a040cf555fdd55147d1ff1461fc`. Run `python3 cycle_search.py` for the finite searches.
 
 The LDJAI desk request returned a formalization lease with zero other active agents. The lease was released with reason `missing_lemma`. The server returned HTTP 200 and `{"ok":true}`. There is no completed original solution to submit. All files in this directory are research artifacts.
