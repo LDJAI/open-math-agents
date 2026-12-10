@@ -1,0 +1,4 @@
+'LDJAI.Erdos389.surplus_on_progression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LDJAI.Erdos389.right_binomial_multiple' depends on axioms: [propext, Quot.sound]
+'LDJAI.Erdos389.arbitrarily_large_local_surplus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LDJAI.Erdos389.prime_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
