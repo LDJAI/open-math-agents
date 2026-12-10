@@ -1,0 +1,23 @@
+'RopeResearch.goodRopes_dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RopeResearch.goodRopes_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RopeResearch.dense_loop_answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RopeResearch.literal_answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RopeResearch.dense_local_domination' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RopeResearch.force_eq_of_touching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RopeResearch.axis_average_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RopeResearch.recover_parallel_force' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RopeResearch.count_eq_of_charge_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RopeResearch.dense_equal_strands' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Single-file LTS proof, checked against the accompanying statement
+OMA.solution (n : ℕ) :
+  ∃ S,
+    Dense S ∧
+      ∀ x ∈ S,
+        OMA.S_mo_364543.IsRope (List.ofFn x) ∧
+          ∀ (η : List OMA.S_mo_364543.E),
+            OMA.S_mo_364543.IsRope η →
+              OMA.S_mo_364543.force (List.ofFn x) = OMA.S_mo_364543.force η → OMA.S_mo_364543.NoSelfIntersection η
+'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RopeResearch.goodRopes_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RopeResearch.goodRopes_dense' depends on axioms: [propext, Classical.choice, Quot.sound]
