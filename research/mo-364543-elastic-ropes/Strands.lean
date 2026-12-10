@@ -109,15 +109,20 @@ private theorem endpoint_charge (γ : List E) (hγ : IsRope γ) (a u : E) (hu : 
   simp only [leftEnd,rightEnd,tangent,Int.cast_ite,Int.cast_one,Int.cast_zero]
   convert! hh using 1
 
-theorem dense_equal_strands (n : ℕ) :
-    Dense {x : Fin n → E | IsRope (List.ofFn x) → ∀ η : List E, IsRope η →
+theorem stable_equal_strands (n : ℕ) :
+    stablePlacements n ⊆ {x : Fin n → E | IsRope (List.ofFn x) → ∀ η : List E, IsRope η →
       force (List.ofFn x) = force η → ∀ a u, ‖u‖ = 1 → strands (List.ofFn x) a u = strands η a u} := by
-  apply (dense_line_charge n).mono
-  intro x hx hg η he H a u hu
+  intro x hstable hg η he H a u hu
+  have hx := stable_line_charge n hstable
   apply count_eq_of_charge_eq _ _ _ _ (bounds_ordered _ _ _) (bounds_ordered _ _ _)
   funext k
   have hr := (endpoint_charge _ hg a u hu k).trans ((hx hg η he H (pointOn a u k) u hu).trans (endpoint_charge _ he a u hu k).symm)
   exact_mod_cast hr
+
+theorem dense_equal_strands (n : ℕ) :
+    Dense {x : Fin n → E | IsRope (List.ofFn x) → ∀ η : List E, IsRope η →
+      force (List.ofFn x) = force η → ∀ a u, ‖u‖ = 1 → strands (List.ofFn x) a u = strands η a u} :=
+  (stablePlacements_dense n).mono (stable_equal_strands n)
 
 #print axioms dense_equal_strands
 end

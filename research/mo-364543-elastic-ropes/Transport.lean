@@ -50,12 +50,12 @@ private theorem perturb_length (l : List E) (y : E → E) (u : ℝ) :
 
 /-- This is a statement about the actual force of original source lists, with no assumptions
 on the combinatorial structure of the competing rope beyond nonzero consecutive edges. -/
-theorem dense_force_transport (n : ℕ) :
-    Dense {x : Fin n → E | IsRope (List.ofFn x) → ∀ η : List E, IsRope η →
+theorem stable_transport (n : ℕ) :
+    stablePlacements n ⊆ {x : Fin n → E | IsRope (List.ofFn x) → ∀ η : List E, IsRope η →
       force (List.ofFn x) = force η → ∀ᶠ t : ℝ in 𝓝 0, ∀ z : E, ‖z‖ < 1 →
       force ((List.ofFn x).map (distort t z)) = force (η.map (distort t z))} := by
-  apply (dense_local_domination n).mono
-  intro x hx hγ η hη he
+  intro x hstable hγ η hη he
+  have hx := stable_domination n hstable
   obtain H := hx η he
   have lens := observed_lengths_of_domination x η he H
   obtain ⟨U,hU,dom⟩ := H
@@ -79,6 +79,12 @@ theorem dense_force_transport (n : ℕ) :
   have hn := dom (perturb y s ∘ T) hs
   rw [← List.map_map,← List.map_map,perturb_length,perturb_length] at hn
   exact hn
+
+theorem dense_force_transport (n : ℕ) :
+    Dense {x : Fin n → E | IsRope (List.ofFn x) → ∀ η : List E, IsRope η →
+      force (List.ofFn x) = force η → ∀ᶠ t : ℝ in 𝓝 0, ∀ z : E, ‖z‖ < 1 →
+      force ((List.ofFn x).map (distort t z)) = force (η.map (distort t z))} :=
+  (stablePlacements_dense n).mono (stable_transport n)
 
 #print axioms dense_force_transport
 end

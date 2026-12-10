@@ -78,14 +78,22 @@ private theorem test_energy {n : ℕ} (x : Fin n → E) (η : List E) (f : E →
     | inr j => simpa [hslot,Function.comp_def] using congrArg f hd
   simp only [Function.comp_apply,h _ (edge_mem he).1,h _ (edge_mem he).2]
 
+/-- The equalizers of all finite elastic-network envelopes that contain this placement
+also contain a neighborhood of it. This definition only uses lengths and incidence lists. -/
+def stablePlacements (n : ℕ) : Set (Fin n → E) :=
+  {x | ∀ P : Pattern n, polygonLength x = envelope P x →
+    ∀ᶠ y in 𝓝 x, polygonLength y = envelope P y}
+
+theorem stablePlacements_dense (n : ℕ) : Dense (stablePlacements n) :=
+  stable_anchors n polygonLength (polygonLength_continuous n)
+
 /-- A dense set of original placements has the following property. A force-equivalent
 competitor dominates the original length under every repositioning of joints that moves
 the original marks sufficiently little. The neighborhood may depend on the competitor. -/
-theorem dense_local_domination (n : ℕ) :
-    Dense {x : Fin n → E | ∀ η : List E, force (List.ofFn x) = force η →
+theorem stable_domination (n : ℕ) :
+    stablePlacements n ⊆ {x : Fin n → E | ∀ η : List E, force (List.ofFn x) = force η →
       ∃ U ∈ 𝓝 x, ∀ f : E → E, f ∘ x ∈ U →
         ropeLength ((List.ofFn x).map f) ≤ ropeLength (η.map f)} := by
-  apply (stable_anchors n polygonLength (polygonLength_continuous n)).mono
   intro x hx η he
   let P := pattern x η
   have eq₀ : polygonLength x = envelope P x := by
@@ -114,6 +122,12 @@ theorem dense_local_domination (n : ℕ) :
   change polygonLength (f ∘ x) = envelope P (f ∘ x) at hf
   rw [List.map_ofFn, ← polygonLength, hf,placed_length_map]
   exact (envelope_le P _ _).trans_eq (test_energy x η f)
+
+theorem dense_local_domination (n : ℕ) :
+    Dense {x : Fin n → E | ∀ η : List E, force (List.ofFn x) = force η →
+      ∃ U ∈ 𝓝 x, ∀ f : E → E, f ∘ x ∈ U →
+        ropeLength ((List.ofFn x).map f) ≤ ropeLength (η.map f)} :=
+  (stablePlacements_dense n).mono (stable_domination n)
 
 #print axioms dense_local_domination
 end

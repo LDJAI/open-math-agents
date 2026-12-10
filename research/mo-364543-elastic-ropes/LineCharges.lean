@@ -69,11 +69,11 @@ private theorem stretch_force (γ : List E) (p u : E) (r : ℝ)
 
 /-- For every competitor of a dense class of actual ropes the endpoint charges are identical,
 separately at every point and on every oriented line through it. -/
-theorem dense_line_charge (n : ℕ) :
-    Dense {x : Fin n → E | IsRope (List.ofFn x) → ∀ η : List E, IsRope η →
+theorem stable_line_charge (n : ℕ) :
+    stablePlacements n ⊆ {x : Fin n → E | IsRope (List.ofFn x) → ∀ η : List E, IsRope η →
       force (List.ofFn x) = force η → ∀ p u, ‖u‖ = 1 → lineCharge (List.ofFn x) p u = lineCharge η p u} := by
-  apply (dense_force_transport n).mono
-  intro x hx hg η he hF p u hu
+  intro x hstable hg η he hF p u hu
+  have hx := stable_transport n hstable
   let γ := List.ofFn x
   have h4 : Tendsto (fun t : ℝ => 4*t) (𝓝 0) (𝓝 0) := by
     have h : Tendsto (fun t : ℝ => 4*t) (𝓝 0) (𝓝 (4*(0:ℝ))) := tendsto_const_nhds.mul tendsto_id
@@ -105,6 +105,11 @@ theorem dense_line_charge (n : ℕ) :
   have hn (P : Prop) [Decidable P] (v : ℝ) : (if P then -v else 0) = -(if P then v else 0) := by split_ifs <;> simp
   simp only [Fintype.sum_sum_type,a,v,Sum.elim_inl,Sum.elim_inr,neg_mul,hn,Finset.sum_neg_distrib] at hsum
   exact sub_eq_zero.mp hsum
+
+theorem dense_line_charge (n : ℕ) :
+    Dense {x : Fin n → E | IsRope (List.ofFn x) → ∀ η : List E, IsRope η →
+      force (List.ofFn x) = force η → ∀ p u, ‖u‖ = 1 → lineCharge (List.ofFn x) p u = lineCharge η p u} :=
+  (stablePlacements_dense n).mono (stable_line_charge n)
 
 #print axioms dense_line_charge
 end
