@@ -1,0 +1,38 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Research.lean exit 0
+'LDJAI.Rowland.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LDJAI.Rowland.safe_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LDJAI.Rowland.entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LDJAI.Rowland.bridge_bound' depends on axioms: [propext, Quot.sound]
+'LDJAI.Rowland.bounded_jumps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LDJAI.Rowland.prime_offset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LDJAI.Rowland.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LDJAI.Rowland.power_ladder' depends on axioms: [propext, Classical.choice, Quot.sound]
+reduction : (∀ (s : ℕ), 6 ≤ s → ∃ k ≥ 2, b s k ≤ 3 * k ∨ Nat.Prime (b s k - (k + 1))) →
+  ∀ (n : ℕ), 1 ≤ n → ∃ N, 1 ≤ N ∧ ∀ (j : ℕ), N < j → A n j = 1 ∨ Nat.Prime (A n j)
+'LDJAI.Rowland.unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LDJAI.Rowland.common_bound' depends on axioms: [propext, Quot.sound]
+'LDJAI.Rowland.six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LDJAI.Rowland.two_ladders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LDJAI.Rowland.escape_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LDJAI.Rowland.short_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LDJAI.Rowland.prescribe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LDJAI.Rowland.no_uniform_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Independent computation
+seeds 6..5000000 max first index with b(k)=3k 2502162 max 2k-s 16450 at seed 2469548
+nonunit steps from index 3 before alignment 27123774, largest 5179 at seed 2469548, max count 65 at seed 2789018
+composite increments 1589210, latest at index 5187 in seed 2469548
+direct 2469548 aligned 1242999 last three composite events [(2547, 9), (4797, 39), (5187, 21)]
+direct 2469549 aligned 1242999 last three composite events [(2547, 9), (4797, 39), (5187, 21)]
+direct 2789018 aligned 1397982 last three composite events [(1476, 9), (2232, 93), (2727, 27)]
+direct 5000000 aligned 2500000 last three composite events []
+m 9 t 1000133 u 3000409 seed 3000808054399 A(seed,t) 9
+m 15 t 1002899 u 1002913 seed 1005820444789 A(seed,t) 15
+m 21 t 1000313 u 1000333 seed 1000646104231 A(seed,t) 21
+m 105 t 1070789 u 19274323 seed 20638733050849 A(seed,t) 105
+Rows 6 to 3000 inclusive matched
+79295f39d5dd44a1ee1068ed8ac4cc7d77a505241457997e39021c865942a853  Research.lean
+a466d70288678e44e25af80c68ddd02a61cba0bf866225e99a809e9279447f1e  source.lean
+500de74e3a91618d357c4951b2dddc21bfc129b03b62c2679676a431b3f1dda9  event.cpp
+6f4db6a6180c68684b4a246520f9a02fc5b68a974ed19b4f41dac3dc2a8e452a  check.py
+d3dd689d5475c5b417085f31ee12b4e80a9ba05fdded88df0f81c26e603c7c8d  construct.py
