@@ -1,0 +1,2 @@
+'SmallWitness.avoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmallWitness.dense_case' depends on axioms: [propext, Classical.choice, Quot.sound]

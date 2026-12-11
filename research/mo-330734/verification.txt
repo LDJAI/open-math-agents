@@ -1,0 +1,4 @@
+'PairedPaths.cut_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairedPaths.path_coloring' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairedPaths.paired_paths_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairedPaths.subdivision_case' depends on axioms: [propext, Classical.choice, Quot.sound]
