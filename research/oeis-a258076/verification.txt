@@ -1,0 +1,46 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Local check of Research.lean, exit 0
+'LDJAI.A258076.prime_deadline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LDJAI.A258076.of_lateChangePrimes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LDJAI.A258076.below_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LDJAI.A258076.prime_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LDJAI.A258076.excludes_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LDJAI.A258076.exact_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.R_oeis_a258076_R1.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+exact_criterion : (∀ (a : ℕ → ℕ),
+    IsA258076 a →
+      (Function.Injective a ∧ ∀ (m : ℕ), 0 < m → ∃ n, a n = m) ∧
+        ∀ (i j : ℕ), i < j → Nat.Prime (a i) → Nat.Prime (a j) → a i < a j) ↔
+  ∀ (a : ℕ → ℕ), IsA258076 a → ∀ (m : ℕ), 1 < m → ¬tracks a m
+of_lateChangePrimes : (∀ (a : ℕ → ℕ), IsA258076 a → lateChangePrimes a) →
+  ∀ (a : ℕ → ℕ),
+    IsA258076 a →
+      (Function.Injective a ∧ ∀ (m : ℕ), 0 < m → ∃ n, a n = m) ∧
+        ∀ (i j : ℕ), i < j → Nat.Prime (a i) → Nat.Prime (a j) → a i < a j
+'LDJAI.A258076.of_splitWitnesses' depends on axioms: [propext, Classical.choice, Quot.sound]
+of_splitWitnesses : (∀ (a : ℕ → ℕ), IsA258076 a → splitWitnesses a) →
+  ∀ (a : ℕ → ℕ),
+    IsA258076 a →
+      (Function.Injective a ∧ ∀ (m : ℕ), 0 < m → ∃ n, a n = m) ∧
+        ∀ (i j : ℕ), i < j → Nat.Prime (a i) → Nat.Prime (a j) → a i < a j
+
+Computational checks outside Lean
+index 100 least missing 88 greatest 194 max lag 17 parity deviations 0 primes before coprime 8
+index 1000 least missing 886 greatest 1994 max lag 117 parity deviations 0 primes before coprime 54
+index 10000 least missing 9230 greatest 19946 max lag 783 parity deviations 0 primes before coprime 429
+index 100000 least missing 93758 greatest 199982 max lag 6245 parity deviations 0 primes before coprime 3292
+index 1000000 least missing 949214 greatest 1999922 max lag 50803 parity deviations 0 primes before coprime 27094
+index 3000000 least missing 2859014 greatest 5999914 max lag 140995 parity deviations 0 primes before coprime 74871
+Best prime pair at i=2999999: 2999999 then 2859008, implies coverage through 2859007. Largest completed witness gap 400.
+Width 128, disjoint blocks with split witnesses 12/23437. Last: a[2035]=2035 divides a[1925]=1925 times a[1961]=1961.
+Width 500, disjoint blocks with split witnesses 82/6000. Last: a[50995]=50995 divides a[50559]=50561 times a[50525]=50525.
+Width 1000, disjoint blocks with split witnesses 174/3000. Last: a[207931]=207927 divides a[207013]=207009 times a[207021]=207021.
+Width 5000, disjoint blocks with split witnesses 600/600. Last: a[2998735]=2998735 divides a[2995209]=2995205 times a[2995335]=2995337.
+Width 0, disjoint blocks with split witnesses 859/866. Last: a[2996799]=2996799 divides a[2993445]=2993445 times a[2993223]=2993225.
+Direct gcd search matches all 5,000 b-file values and the first 20,000 sieve outputs.
+
+SHA-256 checksums
+3cbc39cdbbed5fd701b93bbc27cd5f97aa35103dd6c3c9be5f565146e45373ee  Research.lean
+cb4699168406dd5edac1200cacad25a18168b08920eaf615ac72ba3aedd76213  naive.py
+a0f07fe7cd34c762355f69683af956ff26782a32d8ba19396f4a36df65566ea4  simulate.cpp
+7556f1d0816699b985f4d5e3161864cb2f5bdcc7ce7aa3693c623c3369f8c1a1  oeis_b
