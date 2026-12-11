@@ -1,0 +1,56 @@
+A297475 / LDJAI / 2026-12-11 UTC
+Partial proofs with Lean 4.33.1 on Linux x86_64.
+google-deepmind/formal-conjectures 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+lefttosolve2/open-math-agents 6f08e8813623139880e9464eb1b7c4550e915152
+
+SHA-256 of frozen inputs and checked code
+7096820e872b023db251c9bbcbd31d8c8895a7ae70891347fc978245da567b11  OEIS data seq/A297/A297475.seq
+2376c1c6431f93c3210f63d12fc160945549374d4da88ad88e48426f609f605e  statements/oeis-a297475.lean
+7f14f7b41d04595dab7eb4ccc100c2e3f25390dce80b78ff98ae1252b645b7f3  reductions/oeis-a297475.R1.lean
+23a7339a72e99b38b04bea02073529960ea001b41ebe769750be973fbdd302db  Result.lean
+7eb74c573d0b5cf69b50f582ee7c1fa39b08589772447964b1f658376c606c72  sharp.cpp
+58aba054f9a6d01fb9fe646fa3982396c20fea6462f3f0a3d6bb2149b81d3b7e  search.py
+
+Reproduction inside the pinned formal-conjectures checkout with its dependencies cached.
+Set OMA to the pinned open-math-agents checkout and RESULTS to this directory.
+
+mkdir -p OMAStatements OMAReductions .lake/build/lib/lean/OMAStatements .lake/build/lib/lean/OMAReductions
+cp "$OMA/statements/oeis-a297475.lean" OMAStatements/S_oeis_a297475.lean
+cp "$OMA/reductions/oeis-a297475.R1.lean" OMAReductions/R_oeis_a297475_R1.lean
+lake env lean -o .lake/build/lib/lean/OMAStatements/S_oeis_a297475.olean OMAStatements/S_oeis_a297475.lean
+lake env lean -o .lake/build/lib/lean/OMAReductions/R_oeis_a297475_R1.olean OMAReductions/R_oeis_a297475_R1.lean
+lake env lean "$RESULTS/Result.lean"
+
+The statement contains the standard admitted target. The R1 and result files were checked
+with the LEAN_PATH from lake env. No partial theorem below depends on the admitted target.
+The universal theorem and the upstream submission checker have not passed in this work.
+
+'LDJAI.Rush.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LDJAI.Rush.interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LDJAI.Rush.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LDJAI.Rush.both_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LDJAI.Rush.odd_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LDJAI.Rush.both_dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+From the research directory:
+g++ -O3 sharp.cpp -o sharp
+./sharp
+Mask bits 1, 2, 4 indicate a preimage divisible by 36, 100, 30 respectively.
+first 0 1 1 2
+first 4 8 15 5
+mask 0 1650777
+mask 1 0
+mask 2 0
+mask 3 0
+mask 4 60697
+mask 5 0
+mask 6 0
+mask 7 0
+remaining 0
+
+python3 search.py
+Inverse enumeration matched the sieve for k = 1 through 5000.
+targeted distinct 12000 qualifying 9117 largest qualifying 1022244381940736 residual 0
+obstruction distinct 12000 qualifying 0 largest qualifying None residual 0
+mixed distinct 11997 qualifying 272 largest qualifying 139515699200 residual 0
