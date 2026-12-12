@@ -1,0 +1,5 @@
+'Scale.scale_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Scale.scale_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Scale.short_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Scale.exact_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lex.first_mismatch' depends on axioms: [propext, Classical.choice, Quot.sound]
