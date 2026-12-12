@@ -1,0 +1,26 @@
+OMA.S_oeis_a225868.exactReduction : Target ↔ Remains
+OMA.S_oeis_a225868.sharpReduction : Target ↔ ShortResidual
+def OMA.S_oeis_a225868.ShortResidual : Prop :=
+∀ (t : ℕ),
+  Nat.Prime (30 * t + 31) →
+    Nat.Prime (60 * t + 61) →
+      Nat.Prime (3600 * t ^ 2 + 7260 * t + 3661) →
+        Nat.Prime ((60 * t + 61) ^ 3 - 2) →
+          (((60 * t + 61) ^ 3 + 2) / 3).divisors.card ≤ 4 →
+            have m := (60 * t + 61) ^ 3 - 2;
+            ∃ k ∈ Finset.Icc 5 ((m - 2) / 2), k ^ 5 < (m + k) ^ 2 ∧ 4 ≤ cnt m k
+'OMA.S_oeis_a225868.sharpReduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_oeis_a225868.noShortWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+def OMA.S_oeis_a225868.Target : Prop :=
+∀ (m : ℕ), InSeq m → Nat.Prime m → Nat.Prime (m + 2) ∨ (m + 2).primeFactorsList.length = 2
+def OMA.S_oeis_a225868.Remains : Prop :=
+∀ (t : ℕ),
+  Nat.Prime (30 * t + 31) →
+    Nat.Prime (60 * t + 61) →
+      Nat.Prime (3600 * t ^ 2 + 7260 * t + 3661) →
+        Nat.Prime ((60 * t + 61) ^ 3 - 2) →
+          (((60 * t + 61) ^ 3 + 2) / 3).divisors.card ≤ 4 → Witness ((60 * t + 61) ^ 3 - 2)
+'OMA.S_oeis_a225868.cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_oeis_a225868.shiftFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_oeis_a225868.cubeWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_oeis_a225868.exactReduction' depends on axioms: [propext, Classical.choice, Quot.sound]
