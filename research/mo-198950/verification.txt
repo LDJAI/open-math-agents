@@ -1,0 +1,26 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Verifying Core
+'Quasi.obstruction' does not depend on any axioms
+Verifying Gap
+'Quasi.impossible' does not depend on any axioms
+Verifying Finish
+Verifying OrdinalPlan
+Verifying Result
+'Quasi.noPacking' depends on axioms: [propext, Classical.choice, Quot.sound]
+Verifying Exact
+'Quasi.obstruction' does not depend on any axioms
+'Quasi.impossible' does not depend on any axioms
+'Quasi.schemeSpec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quasi.noFamily' depends on axioms: [propext, Classical.choice, Quot.sound]
+1 2 2
+2 4 4
+3 7 8
+4 11 16
+5 16 32
+d09a3f2bd6721ab1c2850d0e0f8eee9b4088888b08106d950d5c009290883622  Core.lean
+8755b5280b391b424d39a436bab4d24d5c244185b3e74feba434103b40884169  Gap.lean
+d8a93858e1ea15b9e34c73bbf94e3746f4e47ee111c9a5b6fc5fd2ded65bdea7  Finish.lean
+c02eed1d1390bcaef6af428ada3bf1bf448428ed6b1ce0d89d2eaa01bfa94d53  OrdinalPlan.lean
+04b89dd9c33e283aa8e4784f2c554d494fd37c0a7ab8f9112cfdfc8a8c36070d  Result.lean
+d90705d70b8e25bcb0de3184fd84642cb4e46fa1c6b829b6a0589bb1562c72e2  Exact.lean
+785a05d9dbfca01e19d89bc238a67feb297aefe45eb4a19440be062a61b37dab  finite.py
