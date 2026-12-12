@@ -1,0 +1,6 @@
+'BetrothedNumbers.localFalsePositives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BetrothedNumbers.pairShape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BetrothedNumbers.largeOddFactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BetrothedNumbers.orderedDichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BetrothedNumbers.noPrimePower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BetrothedNumbers.exactReduction' depends on axioms: [propext, Classical.choice, Quot.sound]
