@@ -1,0 +1,22 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Pinned imports, namespace, definitions and target type match.
+SHA-256
+ff939df5ea77a985c361e41c42af975bd450f6699baf634ec0cd3b384b83d522  Reduction.lean
+8bdee536bd6a89662a93a41f50c4e0e611cbe8e9a6ca80d25b818973fec00ff0  RepeatBarrier.lean
+3ed6828d4ef07bf80e243984bafd287d7bdb68df26f799db0c1ba8cf370d46e5  ExactCases.lean
+lean -o Reduction.olean Reduction.lean
+'OMA.S_oeis_a353125.exceptional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_oeis_a353125.claim_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_oeis_a353125.iff_composite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_oeis_a353125.powers_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_oeis_a353125.tail_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_oeis_a353125.gap_propagates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_oeis_a353125.target_iff_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -o RepeatBarrier.olean RepeatBarrier.lean
+'OMA.S_oeis_a353125.cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_oeis_a353125.infinitely_many_novel_returns' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -o ExactCases.olean ExactCases.lean
+'OMA.S_oeis_a353125.six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_oeis_a353125.nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_oeis_a353125.fifteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+Only the named results were checked. No proof of main is asserted.

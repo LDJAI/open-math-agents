@@ -1,0 +1,108 @@
+power 1 visit 1 step 1
+prefix 1 first_missing_ge4 4 high 0
+power 1 visit 2 step 2
+prefix 2 first_missing_ge4 4 high 0
+power 2 visit 1 step 3
+power 2 visit 2 step 4
+prefix 4 first_missing_ge4 5 high 0
+power 3 visit 1 step 5
+prefix 8 first_missing_ge4 7 high 0
+prefix 16 first_missing_ge4 11 high 0
+power 3 visit 2 step 22
+power 4 visit 1 step 23
+prefix 32 first_missing_ge4 11 high 0
+power 5 visit 1 step 42
+prefix 64 first_missing_ge4 17 high 0
+power 4 visit 2 step 65
+power 5 visit 2 step 66
+power 6 visit 1 step 67
+power 6 visit 2 step 99
+power 7 visit 1 step 100
+prefix 128 first_missing_ge4 23 high 0
+power 7 visit 2 step 151
+power 8 visit 1 step 152
+prefix 256 first_missing_ge4 29 high 0
+prefix 512 first_missing_ge4 35 high 0
+power 8 visit 2 step 923
+power 9 visit 1 step 924
+prefix 1024 first_missing_ge4 37 high 0
+power 9 visit 2 step 1462
+power 10 visit 1 step 1463
+prefix 2048 first_missing_ge4 53 high 0
+power 10 visit 2 step 2374
+power 11 visit 1 step 2375
+prefix 4096 first_missing_ge4 67 high 0
+power 11 visit 2 step 5128
+power 12 visit 1 step 5129
+prefix 8192 first_missing_ge4 97 high 0
+power 13 visit 1 step 13742
+prefix 16384 first_missing_ge4 127 high 53
+power 12 visit 2 step 22349
+power 13 visit 2 step 22350
+power 14 visit 1 step 22351
+prefix 32768 first_missing_ge4 223 high 298
+prefix 65536 first_missing_ge4 311 high 1131
+power 14 visit 2 step 67382
+power 15 visit 1 step 67383
+power 15 visit 2 step 96987
+power 16 visit 1 step 96988
+prefix 131072 first_missing_ge4 317 high 3426
+power 16 visit 2 step 167408
+power 17 visit 1 step 167409
+prefix 262144 first_missing_ge4 797 high 9429
+power 17 visit 2 step 346864
+power 18 visit 1 step 346865
+prefix 524288 first_missing_ge4 797 high 24377
+power 18 visit 2 step 716844
+power 19 visit 1 step 716845
+prefix 1048576 first_missing_ge4 1367 high 59774
+power 19 visit 2 step 1423498
+power 20 visit 1 step 1423499
+prefix 2097152 first_missing_ge4 1979 high 143529
+power 20 visit 2 step 2789255
+power 21 visit 1 step 2789256
+prefix 4194304 first_missing_ge4 3167 high 337182
+power 21 visit 2 step 5418909
+power 22 visit 1 step 5418910
+prefix 8388608 first_missing_ge4 5779 high 777827
+power 22 visit 2 step 10199452
+power 23 visit 1 step 10199453
+prefix 16777216 first_missing_ge4 10253 high 1762076
+power 23 visit 2 step 19643552
+power 24 visit 1 step 19643553
+prefix 33554432 first_missing_ge4 14149 high 3956508
+prefix 40000000 first_missing_ge4 15731 high 4852232
+summary 1 1 2 2
+summary 2 3 4 2
+summary 3 5 22 4
+summary 4 23 65 15
+summary 5 42 66 126
+summary 6 67 99 2664
+summary 7 100 151 30109
+summary 8 152 923 9643
+summary 9 924 1462 3683
+summary 10 1463 2374 1247
+summary 11 2375 5128 508
+summary 12 5129 22349 132
+summary 13 13742 22350 58
+summary 14 22351 67382 21
+summary 15 67383 96987 9
+summary 16 96988 167408 10
+summary 17 167409 346864 11
+summary 18 346865 716844 11
+summary 19 716845 1423498 9
+summary 20 1423499 2789255 7
+summary 21 2789256 5418909 5
+summary 22 5418910 10199452 3
+summary 23 10199453 19643552 2
+summary 24 19643553 0 1
+exception 6 2
+exception 9 4
+exception 15 12
+exception 25 52
+exception 35 175
+exception 49 741
+exception 77 6528
+exception 121 29701
+exception 143 25348
+exception 169 17928
