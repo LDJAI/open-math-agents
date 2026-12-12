@@ -1,0 +1,298 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.06in,headheight=15pt,headsep=20pt,footskip=29pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,fancyhdr}
+\definecolor{navy}{HTML}{123055}
+\definecolor{teal}{HTML}{00716A}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={Survival of randomly colored chords},pdfauthor={LDJAI with OpenAI Codex}]{hyperref}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\sffamily\color{navy}LDJAI \quad / \quad PROBABILITY}
+\fancyhead[R]{\small\sffamily\color{teal}Randomly colored chords}
+\fancyfoot[L]{\small\sffamily\color{navy}Research manuscript \quad / \quad December 2026}
+\fancyfoot[R]{\sffamily\color{navy}\thepage}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\Es}{\mathbb{E}_{*}}
+\newcommand{\Ps}{\mathbb{P}_{*}}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\sect}[1]{\section[#1]{\color{navy}#1}}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\color{teal}\sffamily\bfseries PROBABILITY \quad / \quad MATHOVERFLOW 95052}\par\vspace{9pt}
+\noindent{\huge\bfseries\color{navy} Survival of randomly colored chords}\par\vspace{6pt}
+\noindent{\sffamily LDJAI with OpenAI Codex \hfill December 2026}\par
+\noindent{\color{teal}\rule{\linewidth}{0.85pt}}
+\par\medskip
+\noindent\textbf{Abstract.} A random line cuts every surviving polygon it meets and gives the same random color to each new edge. A polygon is discarded when its black boundary is connected. We show that with independent fair colors, the process started from the alternating square has positive probability of running forever. To obtain enough descendants we follow a single random lineage and show that its rescaled polygons repeatedly have controlled shape. We then separate descendants in space and bound the effect of lines that hit more than one family.
+\sect{The question and the result}
+Start with the unit square $Q=[-1/2,1/2]^2$, its horizontal sides black and its vertical sides white. Use independent lines with Euclidean motion invariant measure conditioned to hit $Q$. Independently assign each line one fair black or white mark. At each step cut all remaining cells by that line, using its mark on both copies of every chord. Hirsch~\cite{question} asks whether deleting children whose black boundary is connected gives almost sure finite termination.
+\begin{thm}\label{thm}
+With positive probability, after every finite number of lines there exists a polygon whose boundary, and the boundary of every ancestor, has at least four color changes. In particular the answer to Hirsch's question for fair colors is no.
+\end{thm}
+A change or \emph{switch} is a vertex where the two sides have different colors. Four or more switches give at least two black arcs separated in both directions by white arcs of positive length. We apply the stronger pruning rule of keeping precisely the polygons with at least four switches. This makes the conclusion independent of any convention about monochromatic boundaries. The question does not stipulate an odds ratio. We take the symmetric case discussed by Hirsch in the comments. We also obtain an open interval of biases around the fair case.
+\par
+Parameterize a line by $x\cdot (\cos\theta,\sin\theta)=b$ with $0\leq\theta<\pi$ and $b\in\mathbb R$. Use a Poisson process with intensity $dt\,d\theta\,db$ and independent marks. Lines hitting a disk of radius $r$ have rate $2\pi r$. Restriction to lines meeting $Q$ gives the original sequence in time order. All finite-time arguments are local to bounded sets, so there are only finitely many relevant lines. Almost surely cuts avoid vertices and create no parallelisms with older sides. We regard cells as closed polygons with disjoint interiors.
+
+\sect{Counting descendants along one lineage}
+Suppose a retained cell is cut. Let $k,l$ be the numbers of old switches on the two open boundary arcs between the chord endpoints. Their sum is even and at least four. If they are odd, the endpoint colors differ and the two children have $k+1,l+1$ switches. If they are even, the endpoint colors agree, so the counts are $k,l$ for the matching line color and $k+2,l+2$ for the other.
+
+Call a pair of a color and a child admissible if the child has at least four switches for that color. Write $2m$ for the number of admissible pairs. For the odd case at least one arc has at least three switches. For the even case an arc with at least four contributes two pairs, and an arc with two contributes one. Thus
+\begin{equation}\label{cut}
+  1\le m\le 2,\qquad
+  m\ge 3/2\quad\text{if }\min(k,l)\ge2\text{ and }k+l\ge6 .
+\end{equation}
+
+Define an auxiliary process called the spine, with probability and expectation denoted by $\Ps,\Es$. Use the same law of uncolored lines. At each hit on the current polygon choose uniformly from its admissible pairs using fresh randomness. Keep the chosen child and give the chord the chosen color. At a miss do nothing and set $m=1$. Write $C(t)$ for this single nested polygon and $W(t)$ for the product of the $m$'s so far. In this law the probability of a specified color \emph{and} specified child at a hit is at most $1/2$ and, if admissible, at least $1/4$. A color alone need not be fair.
+
+\begin{lem}\label{transfer}
+For any nonnegative measurable test $f$ on colored polygons and any finite time $t$, starting from a retained cell,
+\[
+  \E\!\sum_{\text{retained cells }P\text{ at }t} f(P)
+   =\Es\big[W(t)f(C(t))\big].
+\]
+\end{lem}
+\begin{proof}
+Condition on all uncolored lines meeting the starting polygon up to $t$. At a hit, averaging the sum of child contributions over the two marks gives half the sum over admissible pairs. This equals $m$ times their uniform average. Apply this equality recursively, using linearity of expectation for the sum over children. Each future mark is independent of the past. The same future marks may be used in different subtrees.
+\end{proof}
+
+The central issue is whether the spine can get stuck among thin cells where strict gains in~\eqref{cut} become too rare. We prove a uniform return estimate at fixed times. Use the notation
+\[
+ t_j=2^j-1,\quad s_j=2^{-j},\quad C_j=C(t_j),\quad
+ D_j=\diam(C_j)/s_j,\quad S_j=\#\{\text{sides of } C_j\}.
+\]
+Let $\F_j$ contain the spine history through $t_j$. Let $K_i$ count \emph{all} lines during $(t_i,t_{i+1}]$ meeting $C_i$, including those missing the spine when they arrive. The block duration is $1/s_i$.
+
+\sect{Control of scale and persistence of sides}
+\begin{lem}\label{diam}
+For each positive integer $p$, $\Es D_j^p$ and $\Es K_j^p$ are bounded uniformly in $j$ and in starting cells of diameter at most $D$, with bounds depending only on $D,p$. Their limit superiors, taken after the supremum over those starts, have bounds depending only on $p$.
+\end{lem}
+\begin{proof}
+Condition on $\F_i$ and put $d=\diam C_i$. Place $C_i$ in a square of side $d$. In each coordinate direction put grid lines at the fifteen interior multiples of $d/16$ across the square. For each such line choose an open set of nearby lines deviating in that coordinate by less than $d/100$ throughout the square. Each set has line measure at least $c d$ by scaling and translation. Except with probability at most $30\exp(-cD_i)$, each set is hit in the block. Then every possible final cell has diameter at most $d/4$. Indeed, two coordinates differing by more than $d/16+2d/100$ would be strictly separated by one of these lines, and a descendant is on one side of each line. Always $D_{i+1}\le 2D_i$. It follows that
+\[
+  \Es[D_{i+1}^p\mid\F_i]\le 2^{-p}D_i^p+
+      30(2D_i)^p e^{-cD_i}\le 2^{-p}D_i^p+c_p .
+\]
+Iterate. The assertion for $K_i$ follows since, conditionally on $\F_i$, it is Poisson with mean at most $2\pi D_i$.
+\end{proof}
+
+A nested polygon may keep old sides for a long time. We will need to rule out \emph{pairs} of old sides persisting together. A side is identified by its supporting line. Its segment can shrink but can never grow, and a lost side cannot return.
+
+\begin{lem}[Local geometry]\label{local}
+If a disk $B(z,R)$ contains no vertex of a convex polygon with maximal straight sides, at most two sides meet $B(z,R/10)$.
+\end{lem}
+\begin{proof}
+Translate $z$ to zero and put $r=R/10$. Among three such sides two have outward normals at angle $0<\alpha\le 2\pi/3$. Write their supporting inequalities as $u_i\cdot x\le b_i$, with unit $u_i$ and $|b_i|\le r$. The whole chord through the larger disk on each of these lines belongs to the corresponding side, since there is no vertex inside. In particular each foot $b_i u_i$ satisfies both inequalities. With $q=\cos\alpha$ we have $b_1\ge q b_2$ and $b_2\ge q b_1$, whence $|b_1-b_2|\le r(1-q)$. In the orthonormal frame along the sum and difference of the normals, the intersection has coordinates
+\[
+ \frac{b_1+b_2}{2\cos(\alpha/2)},\qquad
+ \frac{b_1-b_2}{2\sin(\alpha/2)} .
+\]
+Their absolute values are at most $2r,r$. This gives a vertex inside the larger disk, a contradiction.
+\end{proof}
+
+\begin{lem}[Excluding a small neighborhood]\label{exclude}
+At a stopping time $\tau$ for the spine fix a point $z$ and a radius $r$ from the history. Suppose at most three sides of $C(\tau)$ meet $B(z,r)$. There is an absolute $\eta>0$ such that the probability the spine still meets $B(z,r/10)$ after a further time $1/r$ is at most $1-\eta$.
+\end{lem}
+\begin{proof}
+With fixed probability $p_0>0$ there are just four lines meeting $B(z,r)$ during this period, one near each of the four lines $x_i-z_i=\pm r/3$, $i=1,2$. Take disjoint open parameter neighborhoods small enough that the intersection of the four half-planes containing $B(z,r/10)$ lies inside $B(z,r)$. Their probability is uniform by Poisson scaling. Other lines are unrestricted.
+
+Condition on the uncolored configuration. If the spine ends meeting the smaller disk, then at each of the four lines it must stay on the unique side containing that disk. On a miss supply an independent dummy fair mark. For any prescribed four marks the chance of both getting those marks and maintaining contact with the smaller disk is at most $2^{-4}$. At each of the four times the required pair has probability at most $1/2$, including the dummy rule, and intervening steps can only reduce the probability of maintaining contact.
+
+Choose a color such that at most one of the original local sides has the other color. If all four marks have this chosen color and the spine maintains contact, its final polygon is inside the four half-planes, including for missed lines. Within the larger disk only the original local sides and these four lines can supply edges. At most one edge has the other color. This contradicts retention. Thus at most fifteen mark vectors are possible with contact, giving the asserted bound with $\eta=p_0/16$.
+\end{proof}
+
+Here and below all conditional future-line estimates apply also immediately after a line arrival by independent increments at stopping times. To see this directly one may explore just the lines hitting a bounded observation window, using independent exponential waiting times and independent line parameters. The window can be enlarged to contain any additional disks fixed at the stopping time, by localization.
+
+For compactness of colored polygons we use ordered vertex coordinates modulo translation and cyclic relabeling, with side count and edge colors discrete. In particular, from a sequence in a compact family we can extract a subsequence with fixed combinatorics converging vertex by vertex within that family.
+
+\begin{lem}[Two surviving sides]\label{pairs}
+Let $E_{ij}$, for $i<j$, denote the event that $C_j$ has two sides such that the younger was born during block $i$ and the older was present just before that birth. Give the initial sides birth time zero. Uniformly over starting diameters at most $D$,
+\begin{equation}\label{pairbd}
+ \Ps(E_{ij})\le c_D (j-i)^{-20}(1+\Es S_i).
+\end{equation}
+If the initial polygons range in a fixed compact family of nondegenerate convex polygons, with boundedly many sides and all interior angles strictly between $0$ and $\pi$, the probability of two initial sides surviving to $C_j$ tends uniformly to zero.
+\end{lem}
+
+\begin{proof}
+Put $k=j-i$ and take $k$ large. The argument uses many chances to exclude a small disk around a potential intersection. We first give the precise estimate. Suppose at a birth time $\tau$ in block $i$ at most three sides meet $B(z,s_i k^{-30}/10)$, where $z$ is fixed from the history at $\tau$. Use consecutive disjoint time intervals starting at $\tau$ of lengths $1/r_h$, where
+\[
+ H=\left\lfloor\frac{k}{200\log_2 k}\right\rfloor,\qquad
+ r_h=s_i k^{-60-30h},\qquad 0\le h<H .
+\]
+For all sufficiently large $k$, $r_{H-1}\ge s_i2^{-k/2}$ and
+$\sum_{h<H}1/r_h\le 2/r_{H-1} < t_j-t_{i+1}$.
+Call interval $h$ contaminated if a line arriving strictly after $\tau$ and before its start has hit $B(z,r_h)$. Its conditional probability given the birth history is at most
+\[
+  2\pi r_h\sum_{a<h}1/r_a\le 4\pi k^{-30}.
+\]
+Without contamination at most three sides can meet that disk at the start of the interval. Apply Lemma~\ref{exclude} conditionally at that start. Contact with $B(z,r_h/10)$ at the end requires contact with the preceding, larger core at the preceding end. Thus the successive conditional contact probabilities given the birth history satisfy $q_h\le(1-\eta)q_{h-1}+4\pi k^{-30}$, starting at $q_{-1}=1$. In particular
+\begin{equation}\label{tiny}
+ \Ps\big(C_j\cap B(z,r_{H-1}/10)\ne\varnothing\mid\text{birth history}\big)
+ \le (1-\eta)^H+4\pi H k^{-30}=O(k^{-25}).
+\end{equation}
+No independence of the contamination events has been used.
+
+By Lemma~\ref{diam} the event $\max(D_i,K_i,D_j)>k$ costs $O_D(k^{-30})$ in probability. For the next estimates consider $D_i\le k$ and inspect at most the first $k$ arrivals meeting $C_i$ in the block. Just before each of these, there are at most $S_i+k$ sides and as many vertices. Call an arrival exceptional if its line passes within $R=s_i k^{-30}$ of any such vertex or makes angle of absolute sine below $k^{-30}$ with any such side. The conditional rate of exceptional arrivals is bounded by
+\[
+  c(S_i+k)\big(R+\diam(C_i) k^{-30}\big).
+\]
+Indeed, a disk contributes rate $2\pi R$, and the total permitted directions per side have length $O(k^{-30})$ with offset width at most $\diam(C_i)$. Integrating over duration $1/s_i$ bounds the conditional probability of any exception by $c(S_i+k)(1+k)k^{-30}$. Equivalently, divide the rate bound by the rate of hits on $C_i$ at each inspected arrival and sum using the conditional mean of $K_i$. For this calculation, given $\F_i$ and the arrival times on $C_i$, the line parameters at the arrivals are independent with the restricted line law.
+
+Consider a nonexceptional birth on a new line $L$ and any older side with support $L'$. Let $z=L\cap L'$. Since $z\in L$, before the cut $B(z,R)$ has no vertex. By Lemma~\ref{local}, immediately afterwards at most three sides meet $B(z,R/10)$. If both sides persist and $D_j\le k$, every point of $C_j$ is within $k s_j$ of both lines. Inverting the two unit normal equations places it within $3 k^{31}s_j$ of $z$. This is smaller than $r_{H-1}/10$ for large $k$, so~\eqref{tiny} applies.
+
+Sum the conditional bound at each of the first $k$ potential birth times over at most $S_i+k$ old sides. This step does \emph{not} condition the future at a birth on $K_i\le k$, on $D_j\le k$, or on later lines being nonexceptional. Those restrictions are only used to imply that one of the tested contacts must occur. The resulting total bound is at most
+\[
+ c_D k^{-30}+c(1+k)k^{-30}\Es(S_i+k)+c k^{-25} k\Es(S_i+k).
+\]
+This implies~\eqref{pairbd}, increasing the constant for bounded $k$.
+
+For initial sides, nonadjacent segments are uniformly separated in the given compact family. Adjacent pairs have a uniformly positive lower bound on the sine of the angle, and a disk of uniformly positive radius about the vertex meets just the incident sides. Repeat the disk argument starting at time zero with $s_i=1$ and $k=j$. The first radius eventually fits inside this disk. Lemma~\ref{diam} handles large $D_j$ as before. There are boundedly many initial pairs.
+\end{proof}
+
+\begin{prop}[Uniform regularity]\label{reg}
+There exist $D,M<\infty$ and $\delta>0$ for which the following class $\G$ contains the alternating unit square. Its members are convex polygons with at least four switches, diameter at most $D$, at most $M$ sides, all lengths at least $\delta$, and all interior angles in $[\delta,\pi-\delta]$. Uniformly over starts in $\G$, for all sufficiently large $j$,
+\[
+                  \Ps(s_j^{-1}C_j\in\G)\ge 0.95 .
+\]
+Translations are immaterial.
+\end{prop}
+\begin{proof}
+Choose $D$ large enough to include $Q$ and to make the limiting upper probability of $D_j>D$ less than $0.005$ by Lemma~\ref{diam}. Work for now with any fixed compact starting family $\mathcal K$ as in Lemma~\ref{pairs}, with diameter bounded by $D$ and at least four switches. Write $u_j=\sup_{\mathcal K}\Es S_j$. Let $E_j^0$ denote survival of two initial sides. Except for the oldest surviving side (breaking initial ties arbitrarily), each surviving side has an older companion or is an initial side on $E_j^0$. Therefore
+\[
+ S_j\le 1+S_0\ind_{E_j^0}+\sum_{i<j} K_i\ind_{E_{ij}} .
+\]
+Cauchy--Schwarz and Lemmas~\ref{diam} and~\ref{pairs} imply
+\begin{equation}\label{rec}
+ u_j\le 1+e_j+c_D\sum_{k=1}^j k^{-6}\sqrt{1+u_{j-k}},
+ \qquad e_j=\sup_{\mathcal K}\Es[S_0\ind_{E_j^0}]\longrightarrow0 .
+\end{equation}
+Taking the maximum through any finite horizon bounds it by a constant plus a constant times the square root of one plus that maximum. Hence $\sup_j u_j<\infty$ for this family. Taking the limit superior in~\eqref{rec}, first for a finite sum and then using the summable tail, gives
+\[
+ U=\limsup_j u_j\le 1+c_D\Big(\sum_{k\ge1}k^{-6}\Big)\sqrt{1+U}.
+\]
+Consequently $U$ has a bound depending only on $D$, independent of $\mathcal K$.
+
+The probability that at least two sides of $C_{j-L}$ are still present at $j$ is bounded by $\Ps(E_j^0)+\sum_{i<j-L}\Ps(E_{ij})$. As above, its limit superior, uniformly over $\mathcal K$, is at most $c_D(1+U)\sum_{k>L}k^{-20}$. Choose $L$ to make this below $0.005$. Choose a fixed $B$ so that the limiting upper probability of $D_{j-L}>B$ or $S_{j-L}>B$ is below $0.005$. These choices are independent of $\mathcal K$.
+
+Condition now on $\F_{j-L}$ with both bounds satisfied. Translate a point of $C_{j-L}$ to zero and scale lengths by $1/s_j$. The cell lies in the disk of radius $2^L B$. The new lines through this disk up to time $t_j$ have intensity $(1-2^{-L})\,d\theta\,db$ there. If at most one old side survives, the final sides are supported by these new lines and at most one of at most $B$ fixed old lines. This observation is an implication. We do not impose the survival restriction on the law of the new lines.
+
+For clarity, the following uniform estimate applies to this finite arrangement. For any one fixed old line hitting the disk, almost surely there are finitely many lines, no two parallel and no three concurrent. Thus the minimum angular separation modulo $\pi$ and the minimum distance between distinct pair intersections are positive, taking empty minima as infinity. The probability of either minimum being below $\delta$ tends to zero uniformly in the old line. Otherwise one could take $\delta\downarrow0$ and a sequence of old lines converging to a limiting line by compactness. Use the same fresh lines throughout. Almost surely the limiting arrangement is in general position and all its finitely many angles and intersections vary continuously there, a contradiction by bounded convergence. The same estimate holds with no old line. Apply a union bound over the choices and truncate the Poisson count. We obtain $M,\delta$ independent of $\mathcal K$ with conditional failure probability below $0.01$. These bounds apply to the final polygon, since its vertices are intersections of its supporting lines.
+
+Enlarge $M$ and decrease $\delta$ if needed to include the square. The resulting class is compact modulo translation. Indeed, fix a first vertex at zero and pass to a subsequence with fixed side count and colors. Bounded vertex coordinates have a convergent subsequence. Positive edge lengths and positive turns bounded away from $\pi$ persist, as do the supporting half-plane inequalities and total turn $2\pi$. The limiting chain therefore traverses the boundary of a convex polygon once, without collapsed or collinear edges. The bounds just established apply with $\mathcal K=\G$ itself, since the constants were chosen independently of the starting family. The total limiting failure probability is below $0.05$.
+\end{proof}
+
+\sect{Growth on a common time scale}
+Call a cell good at scale $s$ if its dilation by $s^{-1}$ belongs to $\G$. Write $I_j$ for the indicator that the spine is good at scale $s_j$ at time $t_j$.
+
+\begin{lem}\label{gain}
+There exists $p>0$ such that conditionally on $\F_j$, on $I_j=1$ the chance of some multiplier at least $3/2$ in block $j$ is at least $p$.
+\end{lem}
+\begin{proof}
+Rescale to a good polygon and a time interval of length one. If there are at least six switches, draw a chord separating exactly two consecutive switches from the others. Its endpoints can lie strictly in the edges just before and after these two vertices. Equation~\eqref{cut} yields a gain. With four switches and a nonswitch vertex, clip a small corner there, choose the opposite color to the two incident edges, and follow the larger piece. This inserts two switches while retaining all four old switches. Finally, if there are four switches and no other vertices, clip one corner and follow the piece containing the other three vertices. Either color gives a pentagon with four switches, reducing to the preceding case.
+
+These prescriptions require at most three transversal hits. For each polygon they work for open neighborhoods of the polygon and the ordered lines. In a bounded disk containing the translated polygons, require one line in each specified neighborhood in successive time subintervals and no other hits on the disk. This has positive probability. The required spine choices each have probability at least $1/4$. A finite cover of $\G$ gives a common positive lower bound.
+\end{proof}
+
+\begin{prop}\label{growth}
+Starting from any member of $\G$, the expected number of retained descendants good at scale $2^{-n}$ at time $t_n$ tends to infinity uniformly as $n\to\infty$.
+\end{prop}
+\begin{proof}
+Let $Y_j$ indicate a gain as in Lemma~\ref{gain} and put $a_j=\Es[Y_j\mid\F_j]$. Write $V=\sum_{j<n} I_j$ and $G=\sum_{j<n}Y_j$. By Proposition~\ref{reg}, for all sufficiently large $n$, $\Es V\ge0.9n$ and $\Ps(I_n=1)\ge0.9$, uniformly in the start. Markov's inequality applied to $n-V$ gives $\Ps(V<n/2)\le0.2$.
+The differences $a_j-Y_j$ are orthogonal and bounded by one, so
+\[
+ \Es\Big[\Big(\sum_{j<n}(a_j-Y_j)\Big)^2\Big]\le n,\qquad
+ \Ps\big(G<p V-p n/4\big)\le 16/(p^2 n).
+\]
+For large $n$ the probability that $I_n=1$ and $G\ge pn/4$ is at least $1/2$. Since every factor is at least one, Lemma~\ref{transfer} gives a lower bound for the required expectation of
+$\tfrac12(3/2)^{\lfloor pn/4\rfloor}$.
+\end{proof}
+
+\sect{Survival despite shared lines}
+Fix $A=2^n$ for a large $n$ to be chosen. Consider all good descendants at time $A-1$, at scale $1/A$, from one good parent at scale one. Each has area at least $a/A^2$ for some $a>0$ by compactness, and diameter at most $D/A$. Select them greedily in a fixed measurable order, skipping any cell at distance less than $1/A$ from a previously selected one. Every cell skipped because of one selected cell is contained in a disk of radius $(2D+1)/A$ centered at a point of that selected cell. Since interiors are disjoint, at most a constant number are charged to each selected cell, independently of $A$.
+
+Proposition~\ref{growth} lets us fix $A$ so the expected selected count exceeds two uniformly. The count is bounded by a finite $M_A$ by area. If its expectation for the particular starting polygon is $b$, toss an independent coin of probability $2/b$ to keep the whole selected family, otherwise discard it. Thus each parent has conditional mean offspring $m_0=2$. The order may be lexicographic in the vertices and the expected count is measurable by integration of the finite construction. Use fresh independent coins across parents and times.
+
+Start at $Q$. At generation $j$ use time $A^j-1$ and scale $A^{-j}$. Repeat the rule inside each retained good parent over the next interval of length $(A-1)A^j$. The rescaled line law is precisely that used for selection, since dilation by $A^j$ multiplies the offset coordinate by $A^j$. Let $Z_j$ be the resulting count. Conditional on the past before this block, each offspring count $N_u$ has mean $m_0$. In particular
+\begin{equation}\label{mean}
+                         \E Z_j=m_0^j .
+\end{equation}
+
+\begin{lem}\label{correl}
+For distinct parents $u,v$ at level $j$ whose last common ancestor was at level $h<j$, conditionally on the past through level $j$,
+\[
+ \E[N_u N_v\mid\text{past}]\le
+ m_0^2\big(1+C_A A^{-(j-h-1)}\big)
+\]
+for a finite constant $C_A$ independent of $j,h$.
+\end{lem}
+\begin{proof}
+The two polygons have distance at least $g=A^{-(h+1)}$ by the separation at their first split and nesting. Each has diameter at most $d=D A^{-j}$. A line meeting both must have normal projection of the difference of two fixed points, one in each polygon, of absolute value at most $2d$. The directions have measure at most $c d/g$ (also valid when this is large). For each direction the allowed offsets have length at most $d$. Hence the expected number of shared lines in this block is at most
+\[
+       c(A-1)A^j d^2/g \le cD^2(A-1)A^{-(j-h-1)} .
+\]
+Resample the marked Poisson process on the set of shared lines independently for $v$, leaving the part hitting $v$ alone unchanged. This gives a count $N'_v$ with the same conditional law as $N_v$, independent of $N_u$ given the past, by the disjoint restrictions property. The chance of any shared line in either copy is at most twice the displayed bound. Outside that event the counts agree, using the same thinning coin for $v$. Both products are between zero and $M_A^2$. This proves the estimate.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm}]
+For $j>h$ let $B_{h,j}$ be the expected number of ordered pairs of distinct level-$j$ cells whose last common ancestor was at level $h$. At birth $B_{h,h+1}\le M_A^2 m_0^h$ by~\eqref{mean}. Summing Lemma~\ref{correl} over these pairs and taking expectations gives
+\[
+ B_{h,j+1}\le m_0^2(1+C_A A^{-(j-h-1)})B_{h,j}.
+\]
+The product of the excess factors is at most $\exp(C_A/(1-1/A))$. Consequently, with constants depending on the one fixed block size,
+\[
+  B_{h,j}\le C'_A m_0^{2j-h},\qquad
+  \E Z_j^2=m_0^j+\sum_{h<j} B_{h,j}\le C''_A m_0^{2j}.
+\]
+Cauchy--Schwarz now gives
+$\PP(Z_j>0)\ge(\E Z_j)^2/\E Z_j^2\ge 1/C''_A$ for every $j$.
+The events are decreasing, so their intersection has positive probability. These families are a subset of the retained process regardless of the auxiliary coins. The block times tend to infinity and the number of lines meeting $Q$ tends to infinity almost surely. Extinction is absorbing. The original sequence therefore survives all finite steps with positive probability.
+\end{proof}
+
+\begin{thm}[Stability under small biases]
+There is an $\epsilon>0$ such that survival has positive probability when the black probability $q$ satisfies $|q-1/2|<\epsilon$.
+\end{thm}
+\begin{proof}
+Fix the good class and block size from the fair case. Use the same selection before the coin toss. Couple the two marking laws by using one uniform variable per line. For a good parent at scale one, the chance any mark through that parent differs in the block is at most $2\pi D(A-1)|q-1/2|$. Since selection gives at most $M_A$ offspring, its conditional mean changes by at most $2\pi D(A-1)M_A|q-1/2|$. For small enough bias the mean therefore exceeds $3/2$ for every good parent. Thin using the new mean to obtain $m_0=3/2$. The resampling bound and second moment argument apply unchanged.
+\end{proof}
+
+\clearpage
+\section*{\color{navy}Verification notes}
+\noindent\textbf{A finite check on the model.}
+For a direct test consider the event that every one of the first $n$ lines is white and clips the upper right corner of the original square. More precisely, write $u=\cos\theta$, $v=\sin\theta$ and impose
+\[
+ u,v>0,\qquad \max(u,v)/2 < b < (u+v)/2.
+\]
+The single-draw probability $c$ is positive by openness. At each prefix keep the side containing the origin. The two bottom vertices and the upper left vertex remain switches. On the top edge the retained interval ends at
+\[
+          x=\min_i (b_i-v_i/2)/u_i\in(0,1/2),
+\]
+where the minimum is over that nonempty prefix. This point is a fourth switch since a white line meets the black top edge there. Hence the survival probability through $n$ draws is at least $c^n$. This direct estimate tends to zero. The uniform lower bound in Theorem~\ref{thm} requires the growth and second moment arguments.
+
+\medskip
+\noindent\textbf{Formalization.}
+The companion Lean development defines the independent sequence of marked lines using the normalized restriction of $d\theta\,db$ and a fair bit per draw. A finite address chooses one closed half-plane per draw. Each prefix must have a strictly feasible point and four distinct feasible transverse intersections of differently colored supports. General position ensures that these intersection points are precisely the switches. All cells see the same draws. A line missing a cell leaves only one feasible choice of half-plane.
+
+The formal reduction uses a random count $X_j$ on an enlarged space with a projection to this sequence. It requires extinction to be absorbing, the number of observed lines to be unbounded almost surely, and a nonzero count to witness survival through the observed prefix. For the pair recurrence its auxiliary diagonal is $B_{h,h}=M_A^2m_0^h$, with $r=1/A$ and excess constant $A C_A$. The first step then follows from the sibling bound and subsequent steps use Lemma~\ref{correl}.
+
+The outstanding formal task is to construct the selected descendants from the line process in Lean and establish these hypotheses for them. The separate checked lemmas and the proof in this manuscript should be evaluated with this distinction in mind.
+
+\medskip
+\noindent\textbf{Scope and attribution.}
+The proof is qualitative. It supplies no useful numerical survival estimate and does not treat arbitrary bias. The earlier public note~\cite{desk} records switch accounting, a multiscale obstruction to survival near a fixed point, and a drift calculation. Here a related local obstruction controls pairs of old supports under the auxiliary lineage law. The growth and separation argument addresses survival somewhere in the square. The manuscript is a proposed proof subject to review.
+
+\begin{thebibliography}{9}
+\bibitem{question} Christian Hirsch.
+\href{https://mathoverflow.net/questions/95052/on-randomly-colored-random-chords}{On randomly colored random chords}.
+MathOverflow, question 95052, 24 April 2012.
+\bibitem{desk} \texttt{davidNbreslauer}.
+\href{https://lefttosolve.com/api/desk/board?problem=mo-95052}{Progress note 873746 on mo-95052}.
+LeftToSolve, 1 December 2026.
+\end{thebibliography}
+\end{document}

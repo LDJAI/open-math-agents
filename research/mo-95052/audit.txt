@@ -1,0 +1,93 @@
+Model.lean
+'RandomChords.Model.hitsSquare_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomChords.Model.colorLaw_fair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomChords.Model.survives_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomChords.Model.marginal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomChords.Model.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomChords.Model.cross_on_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomChords.Model.four_switches_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomChords.Model.measurableSet_survives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomChords.Model.survival_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomChords.Model.not_terminatesAS_of_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+GeneralPosition.lean
+'RandomChords.Model.indep_past' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomChords.Model.ae_past_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomChords.Model.ae_avoid_vertices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomChords.Model.ae_avoid_parallel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomChords.Model.ae_generalPosition' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Spine.lean
+'RandomChords.Cut.switch_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomChords.Cut.total_eq' depends on axioms: [propext, Quot.sound]
+'RandomChords.Cut.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomChords.Cut.multiplier_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomChords.spine_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomChords.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomChords.good_leaf_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Geometry.lean
+'RandomChords.Geometry.projection_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomChords.Geometry.inverse_angle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomChords.Geometry.local_intersection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomChords.Geometry.full_chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomChords.Geometry.support_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomChords.Geometry.separated_normals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomChords.Geometry.local_geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+JointHits.lean
+'RandomChords.JointHits.angle_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomChords.JointHits.disk_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomChords.JointHits.joint_hit_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomChords.JointHits.restricted_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomChords.JointHits.disk_hit_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomChords.JointHits.small_angle_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomChords.JointHits.exceptional_birth_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomChords.JointHits.all_exceptional_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Packet.lean
+'RandomChords.Packet.packet_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomChords.Packet.switches_le' depends on axioms: [propext, Quot.sound]
+'RandomChords.Packet.forbidden_word' depends on axioms: [propext, Quot.sound]
+'RandomChords.Packet.word_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomChords.Packet.packet_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomChords.Packet.trial_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomChords.Packet.earlier_duration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomChords.Packet.contamination_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomChords.Packet.iterate_trials' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Charges.lean
+'RandomChords.Charges.charge_cauchy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomChords.Charges.charge_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomChords.Charges.single_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomChords.Charges.error_tendsto_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomChords.Charges.uniform_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Sides.lean
+'RandomChords.side_bound_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomChords.side_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Visits.lean
+'RandomChords.increment_second_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomChords.rare_gain_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomChords.expected_terminal_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Coupling.lean
+'RandomChords.resampling_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomChords.bias_supercritical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomChords.coupled_count_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomChords.coupled_resampling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomChords.coupled_bias' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Moments.lean
+'RandomChords.pair_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomChords.second_moment_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomChords.uniform_survival' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomChords.supported_cauchy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomChords.positive_intersection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomChords.infinite_survival' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Bridge.lean
+'RandomChords.Model.transfer_survival' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomChords.Model.not_terminates_of_block_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+
