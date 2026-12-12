@@ -1,0 +1,4 @@
+1 4 Counter({'identity': 2, 'cutoff': 2})
+2 16 Counter({'cutoff': 14, 'identity': 2})
+3 256 Counter({'cutoff': 254, 'identity': 2})
+4 65536 Counter({'cutoff': 65534, 'identity': 2})

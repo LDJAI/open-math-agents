@@ -1,0 +1,35 @@
+2160 [(('cutoff', 8), 240), (('cutoff', 9), 456), (('cutoff', 10), 120), (('cutoff', 11), 24), (('cutoff', 12), 264), (('dip', 2), 20), (('dip', 3), 96), (('dip', 4), 48), (('finite', 1), 1), (('finite', 2), 99), (('finite', 3), 48), (('finite', 4), 120), (('tested', 12), 624)] 164
+[((1, 1, 1), 8), ((1, 1, 1, 1), 6), ((2, 1, 2, 1), 6), ((2, 2, 2, 1), 48), ((2, 2, 2, 2, 2, 1), 48), ((3, 3, 3, 3, 3, 1), 48)]
+5 Counter({'cutoff': 1102, 'finite after dip': 66, 'finite': 30, 'open dip': 2})
+6 Counter({'cutoff': 2270, 'finite after dip': 94, 'finite': 33, 'open dip': 3})
+7 Counter({'cutoff': 3463, 'finite after dip': 98, 'finite': 33, 'open dip': 6})
+8 Counter({'cutoff': 4662, 'finite after dip': 98, 'finite': 33, 'open dip': 7})
+9 Counter({'cutoff': 5862, 'finite after dip': 98, 'finite': 33, 'open dip': 7})
+10 Counter({'cutoff': 7062, 'finite after dip': 98, 'finite': 33, 'open dip': 7})
+5 36 7 1 [4, 6, 7, 6, 7, 7, 7, 6, 5, 7, 7, 6]
+5 36 7 1 [4, 6, 7, 6, 7, 7, 7, 6, 5, 7, 7, 6]
+6 30 6 1 [3, 5, 6, 6, 5, 6, 6, 6, 4, 3, 4, 5]
+7 48 8 1 [4, 6, 7, 7, 8, 8, 8, 7, 8, 8, 8, 6]
+7 60 15 1 [5, 8, 10, 13, 14, 13, 14, 13, 13, 13, 13, 13]
+7 36 7 1 [4, 5, 7, 7, 7, 7, 6, 7, 6, 6, 6, 7]
+8 48 7 1 [6, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 6]
+clock example 1 2 2
+clock example 2 3 3
+clock example 3 5 5
+clock example 4 7 7
+clock example 5 11 11
+clock example 6 15 15
+clock example 7 23 23
+clock example 8 31 31
+clock example 9 47 47
+clock example 10 63 63
+clock example 11 95 95
+clock example 12 127 127
+clock example 13 191 191
+clock example 14 255 255
+clock period 3 [2, 3, 4, 6, 8, 10, 14, 18, 22, 30, 38, 46, 62, 78]
+clock period 4 [2, 3, 4, 5, 7, 9, 11, 13, 17, 21, 25, 29, 37, 45]
+clock period 5 [2, 3, 4, 5, 6, 8, 10, 12, 14, 16, 20, 24, 28, 32]
+clock period 6 [2, 3, 4, 5, 6, 7, 9, 11, 13, 15, 17, 19, 23, 27]
+clock period 7 [2, 3, 4, 5, 6, 7, 8, 10, 12, 14, 16, 18, 20, 22]
+clock period 8 [2, 3, 4, 5, 6, 7, 8, 9, 11, 13, 15, 17, 19, 21]
