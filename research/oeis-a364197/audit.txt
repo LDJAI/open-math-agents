@@ -1,0 +1,20 @@
+'OMA.S_oeis_a364197.target_iff_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_oeis_a364197.every_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_oeis_a364197.trap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_oeis_a364197.target_iff_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_oeis_a364197.target_iff_record_spacing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_oeis_a364197.oscillation_if_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_oeis_a364197.target_of_bounded_record_jumps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_oeis_a364197.target_iff_record_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_oeis_a364197.arbitrarily_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_oeis_a364197.arbitrarily_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_oeis_a364197.jump_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_oeis_a364197.normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_oeis_a364197.target_iff_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+def OMA.S_oeis_a364197.RecordControl : Prop :=
+∀ (t : ℝ),
+  1 < t →
+    ∀ᶠ (n : ℕ) in Filter.atTop, OMA.S_oeis_a364197.NewHigh n → OMA.S_oeis_a364197.x (n + 1) ≤ t * OMA.S_oeis_a364197.x n
+OMA.S_oeis_a364197.target_iff_record_control :
+  (Asymptotics.IsEquivalent Filter.atTop (fun n => ↑(OMA.S_oeis_a364197.a n)) fun n => (3 * ↑n) ^ (1 / 3)) ↔
+    OMA.S_oeis_a364197.RecordControl
