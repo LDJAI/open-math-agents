@@ -1,0 +1,14 @@
+record q=1 at n=0
+record q=2 at n=2
+record q=3 at n=22
+record q=4 at n=55
+value 14 first appears at 1518, observed skips 7, new minimum 52
+record q=5 at n=3259
+record q=6 at n=81842
+value 6683 first appears at 4477981, observed skips 3, new minimum 12570
+value 12570 first appears at 7351356, observed skips 0, new minimum 24740
+value 24740 first appears at 12086260, observed skips 0, new minimum 28291
+record q=7 at n=18881629
+value 28291 first appears at 19861634, observed skips 0, new minimum 28307
+value 28307 first appears at 32648059, observed skips 0, new minimum 45136
+terms 0..50000000, least unused 45136, max level 7, wraps 33, current minimum skipped 0 times since becoming minimum (first 0, last 0)

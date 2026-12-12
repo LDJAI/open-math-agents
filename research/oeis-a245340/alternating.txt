@@ -1,0 +1,16 @@
+index 40, r 1, pairs 3, certified through 0
+index 66, r 1, pairs 2, certified through 0
+index 530, r 3, pairs 11, certified through 12
+index 2536, r 3, pairs 13, certified through 12
+index 11355, r 1, pairs 70, certified through 52
+index 18610, r 3, pairs 98, certified through 280
+index 50473, r 3, pairs 176, certified through 280
+index 83300, r 1, pairs 171, certified through 684
+index 225748, r 1, pairs 164, certified through 684
+index 1006451, r 3, pairs 84, certified through 684
+index 2723158, r 1, pairs 1765, certified through 704
+index 7357634, r 3, pairs 38, certified through 704
+index 12098630, r 1, pairs 1573, certified through 704
+index 32662213, r 1, pairs 3814, certified through 704
+index 88176642, r 1, pairs 60, certified through 704
+through 100000000, maxima 3814 and 176, longest consecutive equal phases among detections 3
