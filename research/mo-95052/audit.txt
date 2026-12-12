@@ -17,6 +17,17 @@ GeneralPosition.lean
 'RandomChords.Model.ae_avoid_parallel' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RandomChords.Model.ae_generalPosition' depends on axioms: [propext, Classical.choice, Quot.sound]
 
+Disconnected.lean
+'RandomChords.Model.meeting_transverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomChords.Model.no_three_active' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomChords.Model.only_two_active' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomChords.Model.switch_median' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomChords.Model.white_separator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomChords.Model.different_white_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomChords.Model.not_preconnected_blackBoundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomChords.Model.ae_live_black_disconnected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomChords.Model.not_blackTerminatesAS' depends on axioms: [propext, Classical.choice, Quot.sound]
+
 Spine.lean
 'RandomChords.Cut.switch_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RandomChords.Cut.total_eq' depends on axioms: [propext, Quot.sound]
@@ -88,6 +99,15 @@ Moments.lean
 'RandomChords.infinite_survival' depends on axioms: [propext, Classical.choice, Quot.sound]
 
 Bridge.lean
+'RandomChords.Model.not_blackTerminates_of_block_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RandomChords.Model.transfer_survival' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RandomChords.Model.not_terminates_of_block_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Finite.lean
+'RandomChords.Model.cap_prob' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomChords.Model.all_cap_prob' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomChords.Model.live_of_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomChords.Model.survives_of_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomChords.Model.finite_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomChords.Model.all_finite_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
 

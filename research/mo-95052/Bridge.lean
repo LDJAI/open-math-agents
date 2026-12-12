@@ -1,4 +1,4 @@
-import Model
+import Disconnected
 import Moments
 
 /-!
@@ -88,6 +88,31 @@ theorem not_terminates_of_block_moments
   exact RandomChords.infinite_survival hm (div_nonneg hC hr.le) hr.le hr'
     T tb ts E meas dec X supp hX hX2 mean tp
 
+/-- Conditional disproof for the topological formulation, with no assumption
+of independence between the families in the actual process. -/
+theorem not_blackTerminates_of_block_moments
+    {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
+    (f : Ω → Sample) (hf : Measurable f) (hlaw : μ.map f = law)
+    (N : ℕ → Ω → ℕ) (counts : ∀ᵐ ω ∂μ, ∀ n, ∃ j, n ≤ N j ω)
+    (X : ℕ → Ω → ℝ)
+    (mx : ∀ j, Measurable (X j))
+    (absorbing : ∀ j ω, X j ω = 0 → X (j+1) ω = 0)
+    (link : ∀ᵐ ω ∂μ, ∀ j, X j ω ≠ 0 → f ω ∈ survives (N j ω))
+    (hX : ∀ n, Integrable (X n) μ)
+    (hX2 : ∀ n, Integrable (fun ω => X n ω ^ 2) μ)
+    {m M C r : ℝ} (hm : 1 < m) (hC : 0 ≤ C) (hr : 0 < r) (hr' : r < 1)
+    (B : ℕ → ℕ → ℝ)
+    (mean : ∀ j, (∫ ω, X j ω ∂μ) = m ^ j)
+    (birth : ∀ h, B h (h+1) ≤ M^2 * m^h)
+    (step : ∀ h j, h < j →
+      B h (j+1) ≤ m^2 * (1 + C * r^(j-h-1)) * B h j)
+    (pairs : ∀ j, (∫ ω, X j ω ^ 2 ∂μ) ≤ m^j + ∑ h ∈ range j, B h j) :
+    ¬ blackTerminatesAS := by
+  apply not_blackTerminatesAS
+  exact not_terminates_of_block_moments f hf hlaw N counts X mx absorbing link
+    hX hX2 hm hC hr hr' B mean birth step pairs
+
+#print axioms not_blackTerminates_of_block_moments
 #print axioms transfer_survival
 #print axioms not_terminates_of_block_moments
 

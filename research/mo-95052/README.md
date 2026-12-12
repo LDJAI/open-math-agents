@@ -17,12 +17,14 @@ The manuscript uses a more aggressive pruning rule. Each surviving polygon must 
 
 ## Lean status
 
-The development is partial. It does not prove the full disproof in Lean. At the time of the investigation there was no registered Lean statement. The model here expresses extinction under the four-switch rule and the symmetric marking law.
+The development is partial. It does not prove the full disproof in Lean. At the time of the investigation there was no registered Lean statement. The formal model uses the symmetric marking law. It includes both the four-switch rule and the topological rule using the union of closed black sides. The latter convention deletes the empty black set as well. The checked transfer uses a strict separation with black points on both sides, so the proposed survival proof also works if monochromatic cells are retained.
 
 | File | What is checked |
 | :-- | :-- |
 | Model.lean | The normalized Haar law on lines hitting the square, fair independent marks, a shared sequence, half-plane histories and measurable survival events |
 | GeneralPosition.lean | Almost sure transversality and avoidance of all previous intersections |
+| Disconnected.lean | Four switches force a disconnected black boundary in general position. Survival under the stricter rule transfers to the topological rule |
+| Finite.lean | An explicit event of probability c^n with c positive that preserves a live lineage through n cuts. The bound decays with n |
 | Spine.lean | Admissible cut pairs and the exact finite-tree change of measure with common marks |
 | Geometry.lean | Intersection bounds and the two-side bound inside a vertex-free disk |
 | JointHits.lean | Lebesgue measure bounds for joint hits, nearly parallel lines and exceptional births |
@@ -32,6 +34,8 @@ The development is partial. It does not prove the full disproof in Lean. At the 
 | Coupling.lean | Implications of a shared-line resampling coupling and a mark perturbation bound |
 | Moments.lean | Ordered pairs by birth level, second moments, Cauchy-Schwarz and survival of the decreasing intersection |
 | Bridge.lean | Conditional disproof for the actual sequence law from finite generation moment estimates on an enlarged probability space |
+
+The direct target is RandomChords.Model.blackTerminatesAS. The conditional theorem RandomChords.Model.not_blackTerminates_of_block_moments states the exact remaining hypotheses for this approach. The unconditional theorem RandomChords.Model.all_finite_positive proves positive survival probability for every finite horizon. That fact alone allows almost sure finite extinction.
 
 The outstanding task is to realize the lineage, packets and separated descendants on the Poisson space and derive the hypotheses of the checked lemmas for that construction. In particular, the proof in Bridge.lean takes population counts, a projection to the draw sequence, the link to surviving addresses, and first and second moment estimates as inputs. The paper supplies the mathematical argument for those inputs. None is installed as an axiom. No full proof has been staged for LTS.
 
