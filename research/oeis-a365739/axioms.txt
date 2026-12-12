@@ -1,0 +1,6 @@
+'OMA.S_oeis_a365739.gap_iff_exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_oeis_a365739.failure_matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_oeis_a365739.score_duality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_oeis_a365739.original_iff_unmatched' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_oeis_a365739.gap_iff_last_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_oeis_a365739.failure_pressure' depends on axioms: [propext, Classical.choice, Quot.sound]
