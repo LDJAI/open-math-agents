@@ -1,0 +1,44 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Research build. The statement imports were narrowed as in verify.sh.
+The only sorry warnings are for the two official statements.
+OMAStatements/S_oeis_a352923.lean:1:0: warning: 
+'Mathlib.Data.Nat.Lattice' has been deprecated: please replace this import by
+
+import Mathlib.Order.Lattice.Nat
+OMAStatements/S_oeis_a352923.lean:33:8: warning: declaration uses `sorry`
+OMAStatements/S_oeis_a352920.lean:1:0: warning: 
+'Mathlib.Data.Nat.Lattice' has been deprecated: please replace this import by
+
+import Mathlib.Order.Lattice.Nat
+OMAStatements/S_oeis_a352920.lean:36:8: warning: declaration uses `sorry`
+Bound.lean:23:49: warning: This simp argument is unused:
+  Nat.add_sub_cancel
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [b, c, Nat.succ_ne_zero, if_false, prefix_eq]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Bound.lean:100:35: warning: Variable name `hn` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hn
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'LDJAI.successor_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LDJAI.missing_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LDJAI.strict_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LDJAI.growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LDJAI.at_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LDJAI.at_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+Direct and relaxation tests
+literal terminal triple [10240, 1023, 11264]
+relaxation checked for k=3..18
+prefix cross-check passed
+45fb577b20e9bd1ab03bb0dce97d5f968742f73f619f3efab674347e5246e2ae  Lattice.lean
+592b106016ab22705088e24bf07d84c9c8eeea5a2a50b8bd911d9c9e462cdb5c  Bound.lean
+84d3ad957d09a38ac24c8153117307289a9c62af9966bc3922e85b9383da98bd  Residual.lean
+d92c00667b3deecd6dedf11325cc3eebdc1516e9e9b7d1c8b9b4fcddf45b4f63  Growth.lean
+ceadcc07a34b19cb6f1375160f505585e89a4d0f694adeb20909cc0088bdf600  Prefix.lean
+693b76b318ee74539534f202d3699ef293b4f82822e8064e3135660218ba4ca3  scan.cpp
+23a3ba05d7f646530efdde7994f70e06bbc99b1dbc776d7cdd0aa01c0ffe88a8  independent.py
+8505e293f2e13bbe532ee46b5807d50b5b47d409275e8f7ecc9108e57d3ae4e8  counts
