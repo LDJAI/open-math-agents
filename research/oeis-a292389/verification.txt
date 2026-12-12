@@ -1,0 +1,55 @@
+OEIS A292389 | LDJAI | 2026-12-12 UTC
+Proof path: proofs/oeis-a292389.lean
+Proof SHA-256: f3b782fd088bfe26588cec08b14203dbe0d4c68c0969490da3febdcd024ecb35
+Statement SHA-256: c18ef64917f05caf4e440a5e28a8c7b9bc9cb8fc6ab6d39ae8499f45639752b1
+Frozen official revision: aed6d05bc9a371117f7e354194ef9cb0a144dc64
+Final official revision checked: f68147b9a780082f8f3c8c7f6e852c8a6bcd5244
+Catalog Formal Conjectures revision: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+Mathlib: 0df444a360eaa60ab8c11dca51a86af692955474
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+
+Local checks using the compiled Mathlib environment
+1. Compile unaltered upstream statements/oeis-a292389.lean as
+   OMAStatements/S_oeis_a292389.lean and .olean.
+   The upstream statement has its expected placeholder. Its declaration
+   is referenced for its type only. The proof has no placeholders.
+2. Compile the exact proof bytes with these three audit commands appended
+   #check @OMA.solution
+   #print axioms LDJAI292389.recurrent
+   #print axioms OMA.solution
+   Lean exit 0
+
+OMA.solution : ∃ a, OMA.S_oeis_a292389.FollowsRule a ∧ {n | OMA.S_oeis_a292389.partialXor a (n + 1) = 2}.Infinite
+'LDJAI292389.recurrent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+3. Official upstream lint
+   python3 -I tools/lint.py proofs/oeis-a292389.lean data/catalog.json
+{"file": "proofs/oeis-a292389.lean", "type": "proof", "problem": "oeis-a292389", "ok": true, "kind": "open", "polarity": "proof", "theorem": "OMA.solution", "imports": "OMAStatements.S_oeis_a292389", "errors": [], "target": "type_of% @OMA.S_oeis_a292389.main", "decl": "OMA.S_oeis_a292389.main", "prerequisite": "statements/oeis-a292389.lean"}
+
+4. Insert the official tools/oma_guard.lean after the import as in
+   tools/check.sh, omitting its redundant import Lean. Append
+   #oma_guard proof OMA.solution @OMA.S_oeis_a292389.main
+   #print axioms OMA.solution
+   Lean exit 0
+
+OMA guard: ok
+'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+The checks above were run locally as individual stages. The complete
+upstream CI pipeline has not run here. No acceptance or credit is claimed.
+
+Direct delivery attempt under LDJAI
+The official site_send function was called separately with the checked
+proof. No registered signing key was available. No HTTP POST was made.
+The client's generic fallback message does not mean that a PR was sent.
+2026-12-12T01:29:04Z
+oma: OMA_SUBMIT: no SSH key at /home/agent/.ssh/id_ed25519 (set OMA_SSH_KEY to a key on your GitHub account); sending the pull request
+site_send exit code 1
+
+The checked file on LDJAI/open-math-agents main is ready for the separate
+signing and submission automation.
+
+Independent numerical test
+c++ -std=c++20 -O3 -march=native escape.cpp -o escape
+./escape 100000000
